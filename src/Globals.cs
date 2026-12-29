@@ -1,0 +1,10 @@
+// SPDX-License-Identifier: MPL-2.0
+global using System;
+global using System.Collections.Generic;
+global using System.Linq;
+global using System.IO;
+global using System.Threading;
+global using System.Threading.Tasks;
+global using System.Text;
+global using System.Text.Json;
+global using System.Diagnostics;

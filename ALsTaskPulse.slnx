@@ -1,0 +1,5 @@
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<Solution>
+  <Project Path="src/ALsTaskPulse.csproj" />
+  <Project Path="tests/Pulse.Tests.csproj" />
+</Solution>

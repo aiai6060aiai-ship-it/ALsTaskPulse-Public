@@ -1,0 +1,30 @@
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <PlatformTarget>x64</PlatformTarget>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <NuGetAudit>true</NuGetAudit>
+    <NuGetAuditMode>all</NuGetAuditMode>
+    <RestoreIgnoreFailedSources>true</RestoreIgnoreFailedSources>
+  </PropertyGroup>
+  <PropertyGroup>
+    <Copyright>Copyright © ALsTaskPulse contributors</Copyright>
+  </PropertyGroup>
+
+  <!-- Keep the printed notices beside the executable and inside the MSIX.
+       Explicit names prevent an unrelated local document from shipping. -->
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'ALsTaskPulse' Or '$(MSBuildProjectName)' == 'PulsePreview'">
+    <LegalDocument Include="$(MSBuildThisFileDirectory)LICENSE;$(MSBuildThisFileDirectory)SOURCE.md;$(MSBuildThisFileDirectory)ASSETS.md;$(MSBuildThisFileDirectory)TRADEMARKS.md;$(MSBuildThisFileDirectory)THIRD_PARTY_NOTICES.md" />
+    <LegalText Include="$(MSBuildThisFileDirectory)licenses/CC-BY-4.0.txt;$(MSBuildThisFileDirectory)licenses/Apache-2.0.txt;$(MSBuildThisFileDirectory)licenses/SQLite-Public-Domain.txt" />
+    <LegalText Include="$(MSBuildThisFileDirectory)licenses/DotNet-MIT.txt;$(MSBuildThisFileDirectory)licenses/CsWinRT-MIT.txt;$(MSBuildThisFileDirectory)licenses/Microsoft-NET-Library.txt;$(MSBuildThisFileDirectory)licenses/Microsoft-Windows-SDK.txt" />
+    <LegalText Include="$(MSBuildThisFileDirectory)licenses/DotNet-Third-Party-Notices.txt;$(MSBuildThisFileDirectory)licenses/WPF-Third-Party-Notices.txt;$(MSBuildThisFileDirectory)licenses/WinForms-Third-Party-Notices.txt" />
+    <Content Include="@(LegalDocument)" Link="Legal/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Always" ExcludeFromSingleFile="true" />
+    <Content Include="@(LegalText)" Link="Legal/licenses/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Always" ExcludeFromSingleFile="true" />
+    <EmbeddedResource Condition="'$(MSBuildProjectName)' == 'ALsTaskPulse'" Include="@(LegalDocument);@(LegalText)" WithCulture="false" LogicalName="ALsTaskPulse.Legal.%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

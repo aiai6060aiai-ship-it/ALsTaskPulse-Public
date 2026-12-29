@@ -1,0 +1,15 @@
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <UseWindowsForms>false</UseWindowsForms>
+    <AssemblyName>ALsTaskPulse.Preview</AssemblyName>
+    <RootNamespace>PulsePreview</RootNamespace>
+    <ApplicationIcon>..\src\Assets\Pulse.ico</ApplicationIcon>
+    <Product>ALsTaskPulse 动效与皮肤预览</Product>
+    <Description>离线独立预览，模拟数据</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <Resource Include="..\src\Assets\Logo150.png" Link="Logo.png"/>
+  </ItemGroup>
+</Project>

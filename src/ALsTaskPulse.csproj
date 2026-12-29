@@ -1,0 +1,21 @@
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon Condition="Exists('Assets/Pulse.ico')">Assets/Pulse.ico</ApplicationIcon>
+    <Version>1.6.35</Version>
+    <Product>ALsTaskPulse</Product>
+    <Description>Codex 任务追踪器</Description>
+    <Company>ALs</Company>
+  </PropertyGroup>
+  <ItemGroup>
+    <Resource Include="Assets/PulseGrid.ttf" />
+    <Resource Include="Assets/Skins/*.png" />
+    <Resource Include="Assets/Skins/Banners/*.png" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.0" />
+    <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" Version="3.0.5" />
+    <PackageReference Include="SQLite" Version="3.55.0" />
+    <InternalsVisibleTo Include="Pulse.Tests" />
+  </ItemGroup>
+</Project>
