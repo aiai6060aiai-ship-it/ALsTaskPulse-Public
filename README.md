@@ -1,27 +1,42 @@
 # ALsTaskPulse
 
-**Windows 桌面上的 Codex 任务追踪器** · 1.6.35 · x64
+在 Windows 桌面边缘查看 Codex 任务进度、待回复请求和完成提醒。单击任务就能回到对应的聊天。
 
-同时运行多个 Codex 任务时，把面板停在屏幕边缘，就能看到哪些还在运行、哪些在等你回复、哪些已经完成。单击一行，直接回到对应的聊天。
+## 下载与安装
+
+**[下载最新版](https://github.com/aiai6060aiai-ship-it/ALsTaskPulse-Public/releases/latest)**　·　[1.6.35 便携版 ZIP](https://github.com/aiai6060aiai-ship-it/ALsTaskPulse-Public/releases/download/v1.6.35/ALsTaskPulse-1.6.35-win-x64-portable.zip)　·　[1.6.35 安装包 MSIX](https://github.com/aiai6060aiai-ship-it/ALsTaskPulse-Public/releases/download/v1.6.35/ALsTaskPulse_1.6.35_x64.msix)
+
+**系统要求**　64 位（x64）Windows 10（内部版本 19041 及以上）或 Windows 11。请先安装 Codex 桌面版并完成一次本地聊天。两个版本都自带 .NET 运行时，任选一个即可。
+
+使用随附的微软组件前，请阅读并确认同意[适用的组件许可条款](THIRD_PARTY_NOTICES.md)。
+
+### 便携版（推荐）
+
+完整解压 ZIP，打开 `ALsTaskPulse` 文件夹，双击 `ALsTaskPulse.exe`。请保留同目录的 `Legal` 文件夹。便携版无需安装或导入证书。
+
+### MSIX 安装版
+
+需要 Windows 通知监听时，选择安装版并在设置中开启。这一版使用自签名证书，Windows 可能提示发布者不受信任。
+
+1. 将上方的 MSIX 安装包和[配套证书 `ALsTaskPulse.cer`](https://github.com/aiai6060aiai-ship-it/ALsTaskPulse-Public/releases/download/v1.6.35/ALsTaskPulse.cer)下载到同一文件夹。
+2. 在该文件夹打开 PowerShell，运行以下命令，逐项对照 [SHA-256 校验清单](https://github.com/aiai6060aiai-ship-it/ALsTaskPulse-Public/releases/download/v1.6.35/SHA256SUMS.txt)。如果校验值不一致，请停止安装。
+
+   ```powershell
+   Get-FileHash .\ALsTaskPulse_1.6.35_x64.msix, .\ALsTaskPulse.cer |
+       Format-List Path, Hash
+   ```
+
+3. **仅在信任发布者且校验通过后**，双击 `ALsTaskPulse.cer`，选择「安装证书」→「本地计算机」。
+4. 选择「将所有的证书都放入下列存储」→「浏览」→「受信任人（Trusted People）」，完成导入。请勿选择「受信任的根证书颁发机构」。详见[微软证书说明](https://learn.microsoft.com/zh-cn/windows/msix/app-installer/troubleshoot-appinstaller-issues#trusted-certificates)。
+5. 双击 `ALsTaskPulse_1.6.35_x64.msix`，选择「安装」，然后从开始菜单打开 ALsTaskPulse。
+
+### 首次启动
+
+没有活动任务时，面板可能隐藏在屏幕边缘。右键单击系统托盘里的脉冲图标，可以把面板移回主屏幕，也可以打开历史聊天、设置或皮肤管理。程序默认随 Windows 登录启动，可在设置中关闭。
 
 <p align="center">
   <img src="docs/images/overview.png" width="700" alt="浅色和深色面板中的运行任务、待回复请求和已完成的未读结果">
 </p>
-
-## 开始使用
-
-在 Windows x64 上安装 Codex 桌面版，完成一次本地聊天后再启动 ALsTaskPulse。本项目是独立开发的辅助工具，依赖本机 Codex 的数据格式和聊天跳转协议。
-
-如从源码运行，准备好 **.NET 10 SDK** 和 **PowerShell 7.4 或更高版本**。在项目根目录打开 PowerShell，执行以下命令。
-
-```powershell
-.\build.ps1 -SkipPackage
-.\artifacts\1.6.35\ALsTaskPulse.exe
-```
-
-第一行还原依赖、运行基础测试并生成自包含的便携版。第二行启动程序。第一次构建需要从 NuGet 获取依赖，已缓存依赖的环境可以使用 `.\build.ps1 -Offline -SkipPackage`。
-
-**启动后没看到面板？** 没有活动任务时，面板可能隐藏在屏幕边缘。右键系统托盘中的脉冲图标，可以打开历史聊天、设置、皮肤管理，或把面板移回主屏幕。默认随 Windows 登录启动，可在设置中关闭。
 
 ## 日常操作
 
@@ -50,6 +65,8 @@
 
 ## 数据与权限
 
+本项目是独立开发的辅助工具，依赖本机 Codex 的数据格式和聊天跳转协议。
+
 - **本地读取。** 默认从 `%USERPROFILE%\.codex` 读取会话索引、轮次、已读回执和活动状态。已设置 `CODEX_HOME` 时优先使用该目录。程序以只读方式查询 SQLite，在库内判断提问与回复状态，按需读取本地项目分配。历史搜索只匹配标题和项目名。
 - **已读同步。** 在同步模式中右键处理完成结果时，程序通过本机 Codex 的 `app-server` 请求更新对应轮次的已读状态。同步失败时保留本地标记。浏览历史列表不会批量更改已读状态。
 - **本地保存。** `%LOCALAPPDATA%\ALsTaskPulse` 下的 `settings.json` 保存偏好，`tracking.json` 保存任务与提醒标识，`history-marks.json` 保存收藏和置顶项目。项目标识可能含本机路径。报告问题时请隐藏聊天标题、目录、账号和标识符，避免附上原始配置、数据库或日志。
@@ -57,6 +74,15 @@
 - **兼容性。** Codex 更新后，本地数据格式或接口可能变化。如果提醒延迟、遗漏或状态不一致，请在 Codex 中确认任务进度。
 
 ## 构建与测试
+
+如从源码运行，准备好 **.NET 10 SDK** 和 **PowerShell 7.4 或更高版本**。在项目根目录打开 PowerShell，执行以下命令。
+
+```powershell
+.\build.ps1 -SkipPackage
+.\artifacts\1.6.35\ALsTaskPulse.exe
+```
+
+第一行还原依赖、运行基础测试并生成自包含的便携版。第二行启动程序。第一次构建需要从 NuGet 获取依赖，已缓存依赖的环境可以使用 `.\build.ps1 -Offline -SkipPackage`。
 
 | 内容 | 命令 |
 | --- | --- |
@@ -87,7 +113,7 @@
 
 ### 取得源码和查阅声明
 
-本版的源码包为 `ALsTaskPulse-1.6.35-source.zip`。获取方式见 [SOURCE.md](SOURCE.md)。在程序托盘菜单中选择「许可与源码」，或运行 `ALsTaskPulse.exe --licenses`，可以离线查看许可和第三方声明。
+本版的源码包为 [`ALsTaskPulse-1.6.35-source.zip`](https://github.com/aiai6060aiai-ship-it/ALsTaskPulse-Public/releases/download/v1.6.35/ALsTaskPulse-1.6.35-source.zip)。获取方式见 [SOURCE.md](SOURCE.md)。在程序托盘菜单中选择「许可与源码」，或运行 `ALsTaskPulse.exe --licenses`，可以离线查看许可和第三方声明。
 
 ### 制作发行包
 
