@@ -1,10 +1,10 @@
-# ALsTaskPulse 1.6.35 · 许可与源码
+# ALsTaskPulse 1.6.36 · 许可与源码
 
 Copyright © ALsTaskPulse contributors
 
 ## 如何取得本版本的源代码
 
-与发布程序对应的完整源码包名为 ALsTaskPulse-1.6.35-source.zip。
+与发布程序对应的完整源码包名为 ALsTaskPulse-1.6.36-source.zip。
 
 请在取得本版本程序的同一交付目录或同一版本的发布附件中打开该文件。解压后进入 ALsTaskPulse 目录。若你从源码构建，包含 build.ps1 的项目根目录就是对应的源码目录。
 

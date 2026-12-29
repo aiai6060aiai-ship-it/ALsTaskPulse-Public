@@ -105,7 +105,7 @@ internal static partial class Program
         for(int i=0;i<docks.Count;i++)
         {
             var d=docks[i];
-            Check(!d.Moving&&d.Open&&d.Outline.Width==300&&d.Outline.Height==(d.Palette.IsGilded()||d.Palette is SkinKind.Ghost or SkinKind.RoyalSeal?420:395)&&
+            Check(!d.Moving&&d.Open&&d.Outline.Width==300&&d.Outline.Height==(d.Palette.IsGilded()||d.Palette is SkinKind.Ghost?420:395)&&
                 Nodes<Views.LiveRow>(d).Count(l=>l.IsVisible)==3&&Nodes<PulseGlyph>(d).Count(g=>g.Role==GlyphRole.Logo&&g.IsVisible)==1,
                 $"{d.Palette} shows a single shared logo and three running rows");
             if(d.Palette<SkinKind.Mango)continue;
@@ -227,12 +227,12 @@ internal static partial class Program
             strip.Children.Add(Shot(68,116));
             Show(true,0,1);
             var only=Shot(330,skin.Story?218:184);
-            if(kind==SkinKind.RoyalSeal)
+            if(kind==SkinKind.SwordPact)
             {
                 tracker.Apply(Snap([current]));
                 Show(false,1,0);
                 Check(dock.Outline.Size==BadgeSize(dock,76)&&dock.Logo.Opacity==1,
-                    "RoyalSeal: running-only handle keeps the shared seal and one count");
+                    "SwordPact: running-only handle keeps the shared crest and one count");
                 strip.Children.Add(Shot(68,116));
             }
             tracker.Apply(Snap([current,question,previous]));

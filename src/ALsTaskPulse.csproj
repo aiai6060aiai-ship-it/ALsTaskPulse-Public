@@ -4,7 +4,7 @@
     <OutputType>WinExe</OutputType>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon Condition="Exists('Assets/Pulse.ico')">Assets/Pulse.ico</ApplicationIcon>
-    <Version>1.6.35</Version>
+    <Version>1.6.36</Version>
     <Product>ALsTaskPulse</Product>
     <Description>Codex 任务追踪器</Description>
     <Company>ALs</Company>

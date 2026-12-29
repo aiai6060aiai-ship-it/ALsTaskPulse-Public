@@ -11,7 +11,7 @@ namespace ALsTaskPulse;
 internal sealed partial class Skin
 {
     internal readonly JourneyArt? Journey;
-    public bool Dark=>Journey?.Paint.Dark==true||Kind is SkinKind.Jade or SkinKind.Carbon or SkinKind.Jester or SkinKind.Wizard or SkinKind.Ghost;
+    public bool Dark=>Journey?.Paint.Dark==true||Kind is SkinKind.Carbon or SkinKind.Jester or SkinKind.Wizard or SkinKind.Ghost;
     public readonly SolidColorBrush Paper,Text,Sub,Soft,Blue,Tint,Green,Mint,Orange,Red,Blush,Edge,Track,Off;
     internal readonly SolidColorBrush RequestInk,RequestShade;
     public static readonly FontFamily Font=new("Segoe UI Variable Text, Microsoft YaHei UI, Microsoft YaHei");
@@ -40,18 +40,6 @@ internal sealed partial class Skin
             Paper=ColorOf("#F8FBFF");Text=ColorOf("#172B48");Sub=ColorOf("#63738E");Soft=ColorOf("#EAF1FD");
             Blue=ColorOf("#245BE2");Tint=ColorOf("#E4EEFF");Green=ColorOf("#078269");Mint=ColorOf("#DDF8F1");
             Edge=ColorOf("#D5E1F5");Track=ColorOf("#DAE0EE");Off=ColorOf("#909BB1");
-        }
-        else if(kind==SkinKind.Jade)
-        {
-            Paper=ColorOf("#101B1C");Text=ColorOf("#E9F2F1");Sub=ColorOf("#91A5AC");Soft=ColorOf("#1B2B2B");
-            Blue=ColorOf("#76F5C1");Tint=ColorOf("#203932");Green=ColorOf("#75CCFF");Mint=ColorOf("#1E3640");
-            Edge=ColorOf("#324240");Track=ColorOf("#344C4B");Off=ColorOf("#526863");
-        }
-        else if(kind==SkinKind.Ink)
-        {
-            Paper=ColorOf("#FFFDF8");Text=ColorOf("#2B2929");Sub=ColorOf("#736F68");Soft=ColorOf("#F1EBE1");
-            Blue=ColorOf("#BA3B29");Tint=ColorOf("#FAE6DB");Green=ColorOf("#376350");Mint=ColorOf("#DEEBDE");
-            Edge=ColorOf("#D6D0C6");Track=ColorOf("#D9D1C6");Off=ColorOf("#94897D");
         }
         else if(kind==SkinKind.Robot)
         {
@@ -117,7 +105,7 @@ internal sealed partial class Skin
 
     public TextBlock Label(string text,double size=13,Brush? ink=null,bool bold=false)=>new()
     {
-        Text=text,FontFamily=Kind==SkinKind.RoyalSeal||Gilded?Serif:Font,FontSize=size,Foreground=ink??Text,FontWeight=bold?FontWeights.SemiBold:FontWeights.Normal,
+        Text=text,FontFamily=Gilded?Serif:Font,FontSize=size,Foreground=ink??Text,FontWeight=bold?FontWeights.SemiBold:FontWeights.Normal,
         VerticalAlignment=VerticalAlignment.Center,TextTrimming=TextTrimming.CharacterEllipsis,TextWrapping=TextWrapping.NoWrap
     };
     public TextBlock Icon(string code,Brush ink,double size=15)
@@ -136,13 +124,6 @@ internal sealed partial class Skin
         {
             double pad=Math.Min(rect.Height*.18,10);
             rect=new Rect(rect.X+3,rect.Y+pad,rect.Width-6,rect.Height-2*pad);
-        }
-        else if(drawer?.Kind==SkinKind.RoyalSeal)
-        {
-            double open=Royal.Unfold(rect.Width);
-            double top=Math.Min(rect.Height*.18,10+4*open);
-            double bottom=Math.Min(rect.Height*.19,13+8*open);
-            rect=new Rect(rect.X,rect.Y+top,rect.Width,rect.Height-top-bottom);
         }
         for(int i=0;i<Shadow.Length;i++)
         {
@@ -222,7 +203,7 @@ internal sealed partial class Skin
         var grid=new Grid{Height=height};
         DecorateHeader(grid,wide);
         var logo=wide?Mark(34,inHeader:true):MarkSlot(shared,30,HeaderMarkSize,HeaderMarkY-29,true);
-        var text=Label(title,wide||Kind==SkinKind.Ink||Illustrated?17:NewSkin?16:15,Text,true);
+        var text=Label(title,wide||Illustrated?17:NewSkin?16:15,Text,true);
         if(NewSkin)text.FontWeight=FontWeights.Bold;
         if(Story)
         {
@@ -230,31 +211,23 @@ internal sealed partial class Skin
             text.FontSize=wide?17:19.5;
             if(!wide&&Kind==SkinKind.Lion){text.FontSize=20;text.FontFamily=Serif;}
         }
-        if(Kind is SkinKind.Ink or SkinKind.Vinyl)text.FontFamily=Serif;
+        if(Kind==SkinKind.Vinyl)text.FontFamily=Serif;
         if(Kind==SkinKind.Vinyl)text.FontSize=wide?18:19;
         double inset=wide?20:HeaderMarkX-logo.Width/2;
         double spacing=wide?(Illustrated?14:10):Layout==SkinKind.Mango?22:15;
         if(Gilded&&!wide)
         {
-            text.FontFamily=Royal.Wordmark;text.FontSize=18.5;
+            text.FontFamily=GildedWordmark;text.FontSize=18.5;
             text.RenderTransform=new TranslateTransform(0,13);
             controls=new Border{Child=controls,RenderTransform=new TranslateTransform(0,13)};
-        }
-        if(Kind==SkinKind.RoyalSeal&&!wide)
-        {
-            text.FontFamily=Royal.Wordmark;text.FontSize=18.5;
-            var drop=new TranslateTransform(0,12);
-            text.RenderTransform=drop;
-            controls=new Border{Child=controls,RenderTransform=drop};
         }
         // Keep the complete wordmark between the emblem and all three tools,
         // including skins with a wide crest or additional edge decoration.
         FrameworkElement caption=wide?text:Gap(new Viewbox{Child=text,StretchDirection=StretchDirection.DownOnly,
             HorizontalAlignment=HorizontalAlignment.Left,VerticalAlignment=VerticalAlignment.Center},right:4);
         var line=Row(Gap(logo,right:spacing),caption,controls);
-        grid.Children.Add(Gap(line,inset,0,wide?18:Kind==SkinKind.RoyalSeal||Gilded?19:Kind==SkinKind.Ghost?25:12));
+        grid.Children.Add(Gap(line,inset,0,wide?18:Gilded?19:Kind==SkinKind.Ghost?25:12));
         var fill=!shared&&Illustrated&&wide?Cover:Brushes.Transparent;
-        if(Kind==SkinKind.RoyalSeal&&wide)fill=Royal.Velvet;
         return new Border{Background=fill,CornerRadius=new(Radius,Radius,0,0),Child=grid};
     }
     public Button HeaderButton(string glyph,string tip,Action click,bool selected=false)
@@ -279,7 +252,7 @@ internal sealed partial class Skin
             l.HorizontalAlignment=HorizontalAlignment.Center;
             if(Kind==SkinKind.Sand)UseGridDigits(l,n>99?12:14);
             if(Kind==SkinKind.Vinyl)UseRecordDigits(l,n>99?13:16);
-            if(Kind==SkinKind.RoyalSeal||Gilded)l.FontFamily=Gilded?VellumNumbers:Royal.Figures;
+            if(Gilded)l.FontFamily=VellumNumbers;
             l.LineStackingStrategy=LineStackingStrategy.BlockLineHeight;
             l.LineHeight=22;
             return l;
@@ -307,7 +280,7 @@ internal sealed partial class Skin
                 var alert=Box(digit,FailureBadge,12);
                 alert.Height=running>0?19:22;alert.Width=results<10?alert.Height:30;
                 alert.HorizontalAlignment=HorizontalAlignment.Center;
-                if(Layout is SkinKind.Knight or SkinKind.Lion or SkinKind.RoyalSeal or SkinKind.Vinyl)
+                if(Layout is SkinKind.Knight or SkinKind.Lion or SkinKind.Vinyl)
                 {
                     alert.BorderBrush=Brushes.White;alert.BorderThickness=new(1);
                 }
@@ -330,7 +303,7 @@ internal sealed partial class Skin
     }
 
     public Border Activity()=>NewSkin?RowGlyph(false):
-        Tile(new PulseGlyph(this,GlyphRole.Running,22,20),Kind==SkinKind.Jade?Brushes.Transparent:Tint);
+        Tile(new PulseGlyph(this,GlyphRole.Running,22,20),Tint);
     internal Border RowGlyph(bool done,bool reversed=false)
     {
         int size=Kind switch{SkinKind.Silver=>done?17:12,SkinKind.Carbon=>30,SkinKind.Sand=>30,
@@ -339,8 +312,8 @@ internal sealed partial class Skin
     }
     private Border Tile(UIElement icon,Brush fill)
     {
-        var box=Box(icon,fill,Kind switch{SkinKind.Cloud=>16,SkinKind.Ink=>4,_=>10});
-        box.Height=box.Width=Kind==SkinKind.Jade?23:32;box.VerticalAlignment=VerticalAlignment.Center;return box;
+        var box=Box(icon,fill,Kind switch{SkinKind.Cloud=>16,_=>10});
+        box.Height=box.Width=32;box.VerticalAlignment=VerticalAlignment.Center;return box;
     }
     public (Brush ink,Brush shade,string desc) Style(Signal signal)=>signal switch
     {
@@ -351,9 +324,8 @@ internal sealed partial class Skin
     {
         int size=Layout switch
         {
-            SkinKind.Jade=>signal==Signal.Success?23:26,SkinKind.Ink=>signal==Signal.Success?25:28,
             SkinKind.Silver=>signal==Signal.Success?19:26,SkinKind.Carbon or SkinKind.Sand=>30,
-            SkinKind.Vinyl=>signal==Signal.Success?25:29,SkinKind.Knight or SkinKind.RoyalSeal=>signal==Signal.Success?32:36,_=>32
+            SkinKind.Vinyl=>signal==Signal.Success?25:29,SkinKind.Knight=>signal==Signal.Success?32:36,_=>32
         };
         if(still&&signal==Signal.Success&&(Illustrated||Kind==SkinKind.Vinyl))return RowGlyph(true,reverse);
         var symbol=Box(still

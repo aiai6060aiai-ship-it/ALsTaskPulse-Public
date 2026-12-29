@@ -26,7 +26,7 @@ internal static partial class Program
             Status=()=>status,Apply=()=>saves++,
             Launch=uri=>{calls.Add(uri.AbsoluteUri);return true;}
         };
-        foreach(var palette in new[]{SkinKind.BlueFerry,SkinKind.CrescentCat,SkinKind.RoyalSeal})
+        foreach(var palette in new[]{SkinKind.BlueFerry,SkinKind.CrescentCat,SkinKind.SwordPact})
         {
             opt.Palette=palette;
             var before=JsonSerializer.Serialize(opt);

@@ -22,7 +22,7 @@ internal sealed partial class Skin
     {
         var tint=Motion.Freeze(new LinearGradientBrush(Alpha(ink,Dark?(byte)51:(byte)41).Color,
             Alpha(ink,Dark?(byte)19:(byte)15).Color,0));
-        int radius=Kind switch{SkinKind.Ink=>5,SkinKind.Jade=>9,_=>12};
+        const int radius=12;
         var face=new Border{Background=tint,CornerRadius=new(radius),BorderThickness=new(1),
             BorderBrush=Alpha(ink,Dark?(byte)135:(byte)122)};
         var bar=new Border{Background=ink,Width=3,Height=25,CornerRadius=new(2),
@@ -43,7 +43,7 @@ internal sealed partial class Skin
             ?Symbol(signal.Value,still:true):new Border{Background=color,Width=6,Height=6,CornerRadius=new(3)};
         if(marker.Child!=null)marker.Width=marker.Height=18;
         var tag=Box(Line(Gap(marker,right:6),Label(status,11.5,color,true)),Alpha(color,Dark?(byte)37:(byte)26),
-            Kind==SkinKind.Ink?4:11,new Thickness(9,0,9,0));
+            11,new Thickness(9,0,9,0));
         tag.Height=23;
         var at=signal is Signal.Success or Signal.Error?task.End:task.Start;
         string stamp="";
@@ -54,8 +54,7 @@ internal sealed partial class Skin
                 (signal==Signal.Success?" 完成":signal==Signal.Error?" 结束":" 开始");
         }
         var head=Row(tag,new Grid(),Label(stamp,11.5,Sub));
-        var name=Label(task.Name,Kind==SkinKind.Ink?17:16,Text,true);
-        if(Kind==SkinKind.Ink)name.FontFamily=Serif;
+        var name=Label(task.Name,16,Text,true);
         name.TextWrapping=TextWrapping.Wrap;name.LineHeight=23;
         name.LineStackingStrategy=LineStackingStrategy.BlockLineHeight;
         name.MaxHeight=23*10;
@@ -78,7 +77,7 @@ internal sealed partial class Skin
             shortcuts.Children.Add(Instruction(true,rightHint));
         }
         var block=Stack(head,Gap(name,0,9,0,6),location,Gap(new Border{Background=Edge,Height=1},0,13,0,10),shortcuts);
-        var card=Surface(block,radius:Kind switch{SkinKind.Cloud=>18,SkinKind.Jade=>13,SkinKind.Ink=>6,_=>15});
+        var card=Surface(block,radius:Kind switch{SkinKind.Cloud=>18,_=>15});
         card.Width=304;card.Padding=new Thickness(16,14,16,13);
         card.BorderThickness=new Thickness(1);
         card.BorderBrush=FrameBrush;

@@ -29,25 +29,23 @@ internal sealed partial class Skin
     internal double BadgeMarkY=>BadgeBand*.5;
     internal double HeaderMarkY=>Gilded?41:Layout switch
     {
-        SkinKind.RoyalSeal=>42,SkinKind.Calico=>33, _ when Story=>30,_=>29
+        SkinKind.Calico=>33, _ when Story=>30,_=>29
     };
-    internal double HeaderMarkX=>Gilded?34:Layout switch{SkinKind.RoyalSeal=>57,SkinKind.Calico=>49,SkinKind.Ghost=>44,_ when Story=>39,SkinKind.Mango=>29,SkinKind.Sand or SkinKind.Vinyl=>36,_=>Illustrated?34:30};
-    public int Radius=>Story?24:Layout switch{SkinKind.Cloud=>24,SkinKind.Jade=>13,SkinKind.Ink=>7,
+    internal double HeaderMarkX=>Gilded?34:Layout switch{SkinKind.Calico=>49,SkinKind.Ghost=>44,_ when Story=>39,SkinKind.Mango=>29,SkinKind.Sand or SkinKind.Vinyl=>36,_=>Illustrated?34:30};
+    public int Radius=>Story?24:Layout switch{SkinKind.Cloud=>24,
         SkinKind.Robot or SkinKind.Orbit or SkinKind.Sand=>23,SkinKind.Mango=>24,SkinKind.Vinyl=>20,
         SkinKind.Silver=>19,SkinKind.Carbon=>22,_=>18};
     public static readonly FontFamily Mono=new("Cascadia Mono, Consolas, Microsoft YaHei UI");
     public static readonly FontFamily Serif=new("Georgia, Noto Serif SC, STZhongsong, SimSun");
-    private static readonly Brush JadeInk=ColorOf("#092720"),JadeMark=Fade("#ADFFD3","#54EAB6",48),
-        InkMark=ColorOf("#BD412B"),CloudButton=ColorOf("#C0FFFFFF"),JadeButton=ColorOf("#152A2A");
-    private static readonly Brush Cloud=PaintPanel(true),Jade=PaintPanel(false),Ink=Fade("#FFFCF6","#F4EFE5",84);
+    private static readonly Brush CloudButton=ColorOf("#C0FFFFFF");
+    private static readonly Brush Cloud=PaintPanel();
+    private static readonly FontFamily GildedWordmark=new("Times New Roman");
     // The frame follows the material, independently of the ink used by text
     // and glyphs. Reuse frozen brushes throughout the opening animation.
     internal static Pen TrimLine(string light,string shade,double width=1.35)=>Stroke(Fade(light,shade,90),width);
     private static readonly Dictionary<SkinKind,Pen> Frames=new()
     {
         [SkinKind.Cloud]=TrimLine("#FFFFFF","#ACBFEA",1),
-        [SkinKind.Jade]=TrimLine("#65BCA0","#376F68",1),
-        [SkinKind.Ink]=TrimLine("#D8C9B2","#B1987A",1),
         [SkinKind.Robot]=TrimLine("#54BAF7","#318DCE"),
         [SkinKind.Orbit]=TrimLine("#AE93FB","#8063D2"),
         [SkinKind.Silver]=TrimLine("#D4DAE3","#9CA6B3",1),
@@ -59,7 +57,6 @@ internal sealed partial class Skin
         [SkinKind.Express]=TrimLine("#FF8393","#CD2646"),
         [SkinKind.Calico]=TrimLine("#FF9CB9","#E76390"),
         [SkinKind.Honey]=TrimLine("#FFE477","#D68A0B"),
-        [SkinKind.Polar]=TrimLine("#86CDFF","#448ADF"),
         [SkinKind.Knight]=TrimLine("#A6BBDC","#667FA5",1.5),
         [SkinKind.Jester]=TrimLine("#E3AC59","#A16AD0",1.5),
         [SkinKind.Lion]=TrimLine("#FFE393","#C98420",1.5),
@@ -67,25 +64,25 @@ internal sealed partial class Skin
         [SkinKind.Ghost]=TrimLine("#8BC6D5","#5679A8",1.5),
         // The shield and scroll have their own gilded artwork. Use this
         // line only on the rectangular notification and detail cards.
-        [SkinKind.RoyalSeal]=TrimLine("#DCB365","#AC7639",1)
+        [SkinKind.SwordPact]=TrimLine("#DCB365","#AC7639",1)
     };
     private Pen FrameLine=>Journey?.Frame??Frames[Layout];
-    internal Brush FrameBrush=>Gilded?Frames[SkinKind.RoyalSeal].Brush:FrameLine.Brush;
+    internal Brush FrameBrush=>Gilded?Frames[SkinKind.SwordPact].Brush:FrameLine.Brush;
 
-    public Brush ButtonFill=>Journey!=null&&Dark?Journey.Paint.Bottom:Kind switch{SkinKind.Jade=>JadePrimary,SkinKind.Carbon=>Bronze,SkinKind.Jester=>Bronze,SkinKind.Wizard=>Spell,SkinKind.Ghost=>JadePrimary,_=>Blue};
+    public Brush ButtonFill=>Journey!=null&&Dark?Journey.Paint.Bottom:Kind switch{SkinKind.Carbon=>Bronze,SkinKind.Jester=>Bronze,SkinKind.Wizard=>Spell,SkinKind.Ghost=>JadePrimary,_=>Blue};
     private static readonly Brush Bronze=ColorOf("#815B2C"),Sky=ColorOf("#8AD7FF"),Violet=ColorOf("#C4B6FF");
     private static readonly Pen SkyRim=Stroke(ColorOf("#4BA8E7"),1.1),VioletRim=Stroke(ColorOf("#9473E8"),1.1);
     private Brush Cover=>story?.Header??Layout switch{SkinKind.Mango=>Sun,SkinKind.Sand=>Seafoam,SkinKind.Robot=>Sky,_=>Violet};
     private Pen InnerRim=>Layout switch{SkinKind.Mango=>SunRim,SkinKind.Sand=>SeafoamRim,SkinKind.Robot=>SkyRim,_=>VioletRim};
     internal Brush FoldText=>Kind switch{SkinKind.Silver=>Text,SkinKind.Carbon=>Sub,_=>Blue};
     private static readonly Brush JadePrimary=ColorOf("#087457");
-    private Brush MarkFill=>Kind switch{SkinKind.Jade=>JadeMark,SkinKind.Ink=>InkMark,_=>LogoFill};
-    public Brush PanelFill=>Kind switch{SkinKind.Cloud=>Cloud,SkinKind.Jade=>Jade,SkinKind.Ink=>Ink,SkinKind.RoyalSeal=>Royal.Paper,_=>Paper};
-    public Brush FoldFill=>Kind==SkinKind.Jester?Stage:Kind==SkinKind.Wizard?Spell:Kind is SkinKind.Cloud or SkinKind.Jade or SkinKind.Robot?Tint:Brushes.Transparent;
+    private Brush MarkFill=>LogoFill;
+    public Brush PanelFill=>Kind==SkinKind.Cloud?Cloud:Paper;
+    public Brush FoldFill=>Kind==SkinKind.Jester?Stage:Kind==SkinKind.Wizard?Spell:Kind is SkinKind.Cloud or SkinKind.Robot?Tint:Brushes.Transparent;
 
     // The panel and badge share the same normalized brush. No bitmaps,
     // capture operations, or per-frame background blur are needed.
-    private static Brush PaintPanel(bool cloud)
+    private static Brush PaintPanel()
     {
         var bounds=new Rect(0,0,300,395);
         var drawing=new DrawingGroup{ClipGeometry=new RectangleGeometry(bounds)};
@@ -96,14 +93,10 @@ internal sealed partial class Skin
                 var c=ColorOf(rgb).Color;
                 dc.DrawEllipse(new RadialGradientBrush(c,Color.FromArgb(0,c.R,c.G,c.B)),null,center,w,h);
             }
-            dc.DrawRectangle(cloud?Fade("#DFEAFF","#F7FAFE",62):Fade("#14231F","#0D1219",70),null,bounds);
-            if(cloud)
-            {
-                Light("#BEBAEDFF",new(264,0),150,118);
-                Light("#FAFFFFFF",new(36,62),170,126);
-                Light("#7EC9BEFE",new(39,395),170,108);
-            }
-            else Light("#2231E1AE",new(130,-44),180,120);
+            dc.DrawRectangle(Fade("#DFEAFF","#F7FAFE",62),null,bounds);
+            Light("#BEBAEDFF",new(264,0),150,118);
+            Light("#FAFFFFFF",new(36,62),170,126);
+            Light("#7EC9BEFE",new(39,395),170,108);
         }
         return Freeze(new DrawingBrush(drawing){ViewboxUnits=BrushMappingMode.Absolute,Viewbox=bounds,Stretch=Stretch.Fill});
     }
@@ -117,8 +110,7 @@ internal sealed partial class Skin
         double panel=RevealMotion.Smooth(.13,.45,progress);
         if(Gilded){DrawGildedShell(dc,r,progress);return;}
         dc.PushClip(mask);
-        if(Kind==SkinKind.RoyalSeal)Royal.Draw(dc,r);
-        else if(Story)StoryShell(dc,r,mask.RadiusX,badgeLogo,badge,progress,panel);
+        if(Story)StoryShell(dc,r,mask.RadiusX,badgeLogo,badge,progress,panel);
         else if(Illustrated)
         {
             dc.DrawRectangle(Cover,null,r);
@@ -130,13 +122,10 @@ internal sealed partial class Skin
             }
         }
         else dc.DrawRectangle(PanelFill,null,r);
-        if(Kind!=SkinKind.RoyalSeal)
-        {
-            var pen=FrameLine;
-            double inset=pen.Thickness/2;
-            r.Inflate(-inset,-inset);
-            dc.DrawRoundedRectangle(null,pen,r,mask.RadiusX-inset,mask.RadiusY-inset);
-        }
+        var pen=FrameLine;
+        double inset=pen.Thickness/2;
+        r.Inflate(-inset,-inset);
+        dc.DrawRoundedRectangle(null,pen,r,mask.RadiusX-inset,mask.RadiusY-inset);
         dc.Pop();
     }
     private void DrawPanel(DrawingContext dc,Rect r,double radius)
@@ -168,15 +157,6 @@ internal sealed partial class Skin
             var line=new Border{Height=h,Background=ink,VerticalAlignment=VerticalAlignment.Bottom,IsHitTestVisible=false};
             grid.Children.Add(Gap(line,Layout==SkinKind.Mango&&!wide?62:15,0,15,bottom));
         }
-        if(Kind==SkinKind.Jade)
-        {
-            Rule(1,0,Edge);
-            if(wide)return;
-            var meter=new PulseGlyph(this,GlyphRole.Equalizer,25,20){Opacity=.63};
-            meter.HorizontalAlignment=HorizontalAlignment.Left;
-            grid.Children.Add(Gap(meter,left:155));
-        }
-        if(Kind==SkinKind.Ink){Rule(1,0,ColorOf("#A49A8D"));Rule(1.4,3,ColorOf("#443F37"));}
         if(Kind==SkinKind.Silver||Layout==SkinKind.Mango&&!wide)Rule(1,0,Edge);
         if(Kind==SkinKind.Vinyl)for(int i=0;i<3;i++)Rule(.65,i*3,Grooves.Brush);
     }
@@ -185,9 +165,8 @@ internal sealed partial class Skin
         if(glyph is "\uE718" or "\uE713" or "\uE81C")
         {
             bool pin=glyph=="\uE718";
-            int size=Kind==SkinKind.RoyalSeal?24:Illustrated?23:21;
+            int size=Illustrated?23:21;
             ImageSource art=glyph=="\uE81C"?TaskArt.Get(Kind,TaskArt.Mark.History):
-                Kind==SkinKind.RoyalSeal?SkinArt(pin?"RoyalPin":"RoyalGear"):
                 TaskArt.Get(Kind,pin?TaskArt.Mark.Pin:TaskArt.Mark.Gear);
             var icon=new ToolGlyph(this,art,pin,selected,size);
             return Box(icon,selected?Alpha(Story?story!.Title:Blue,44):Brushes.Transparent,8);
@@ -199,19 +178,16 @@ internal sealed partial class Skin
         }
         var ink=selected?Blue:Kind==SkinKind.Carbon?Sub:Text;
         if(NewSkin)return Box(Icon(glyph,ink,Illustrated?18:16),selected?Tint:Brushes.Transparent,9);
-        var background=Kind switch{SkinKind.Cloud=>CloudButton,SkinKind.Jade=>JadeButton,_=>Brushes.Transparent};
-        var box=Box(Icon(glyph,ink,15),background,Kind switch{SkinKind.Cloud=>15,SkinKind.Ink=>4,_=>8});
-        if(Kind!=SkinKind.Ink||selected)
-        {
-            box.BorderBrush=selected?Blue:Kind==SkinKind.Cloud?Brushes.White:Edge;
-            box.BorderThickness=new(1);
-        }
+        var background=Kind==SkinKind.Cloud?CloudButton:Brushes.Transparent;
+        var box=Box(Icon(glyph,ink,15),background,Kind==SkinKind.Cloud?15:8);
+        box.BorderBrush=selected?Blue:Kind==SkinKind.Cloud?Brushes.White:Edge;
+        box.BorderThickness=new(1);
         return box;
     }
     public Border FoldFace(FoldCaption caption)
     {
         UIElement content=caption;
-        if(Kind is SkinKind.Ink or SkinKind.Orbit or SkinKind.Sand or SkinKind.Vinyl)
+        if(Kind is SkinKind.Orbit or SkinKind.Sand or SkinKind.Vinyl)
         {
             Border Hairline(HorizontalAlignment side)=>new(){Height=1,Width=66,Background=RowRule(false),HorizontalAlignment=side};
             content=new Grid{Children={Hairline(HorizontalAlignment.Left),Hairline(HorizontalAlignment.Right),caption}};
@@ -234,7 +210,7 @@ internal sealed partial class Skin
             }
             content=stars;
         }
-        var face=Box(content,FoldFill,Kind switch{SkinKind.Wizard or SkinKind.Jester=>14,SkinKind.Cloud=>11,SkinKind.Jade=>6,SkinKind.Robot=>15,_=>9});
+        var face=Box(content,FoldFill,Kind switch{SkinKind.Wizard or SkinKind.Jester=>14,SkinKind.Cloud=>11,SkinKind.Robot=>15,_=>9});
         face.Height=30;
         return face;
     }
@@ -255,10 +231,6 @@ internal sealed partial class Skin
                 skin.Kind==SkinKind.Cloud||skin.NewSkin?skin.Text:color,true);
             if(done)label.Foreground=skin.DoneText;
             if(skin.Story){label.FontSize=15;label.FontWeight=FontWeights.Bold;}
-            if(skin.Kind==SkinKind.RoyalSeal)label.FontSize=16;
-            if(skin.Kind==SkinKind.Ink)label.FontFamily=Serif;
-            if(skin.Kind==SkinKind.Jade)
-                Children.Add(Gap(new Border{Background=color,Height=6,Width=6,CornerRadius=new(3)},right:8));
             Children.Add(label);
             if(skin.NewSkin)
             {
@@ -281,8 +253,8 @@ internal sealed partial class Skin
                 if(skin.story is { } colors)
                 {
                     bg=done?colors.Done:colors.Live;
-                    fg=skin.Gilded?skin.story.Title:done?skin.Layout is SkinKind.Polar or SkinKind.Knight or SkinKind.Jester or SkinKind.Lion?Brushes.White:Night
-                        :skin.Journey?.Paint.Dark==false||skin.Kind is SkinKind.Express or SkinKind.Polar?Brushes.White:Night;
+                    fg=skin.Gilded?skin.story.Title:done?skin.Layout is SkinKind.Knight or SkinKind.Jester or SkinKind.Lion?Brushes.White:Night
+                        :skin.Journey?.Paint.Dark==false||skin.Kind is SkinKind.Express?Brushes.White:Night;
                 }
                 digit=skin.Label("",skin.Story?13:skin.Illustrated?12:14,fg,true);
                 if(skin.Kind==SkinKind.Vinyl)UseRecordDigits(digit,15);
@@ -292,23 +264,16 @@ internal sealed partial class Skin
                 if(skin.Story)
                 {
                     digit.FontWeight=FontWeights.Bold;box.MinWidth=25;box.Height=18;
-                    if(skin.Kind==SkinKind.RoyalSeal)
-                    {
-                        digit.Foreground=skin.story!.Title;digit.FontSize=15;digit.FontFamily=Royal.Figures;
-                        box.Background=Royal.Count;box.CornerRadius=new(0);
-                        box.MinWidth=28;box.Height=28;box.Padding=new(7,0,7,2);
-                    }
                     if(skin.Gilded)skin.GildedCount(box,digit);
                     else if(!done&&skin.Kind==SkinKind.Honey||done&&skin.Layout is SkinKind.Lion or SkinKind.Knight)
                         skin.ShapeCount(box);
                 }
                 Children.Add(Gap(box,left:5));
             }
-            else if(skin.Kind is SkinKind.Cloud or SkinKind.Jade)
+            else if(skin.Kind==SkinKind.Cloud)
             {
                 digit=skin.Label("",11.5,color,true);digit.HorizontalAlignment=HorizontalAlignment.Center;
-                if(skin.Kind==SkinKind.Jade)digit.FontFamily=Mono;
-                var badge=skin.Box(digit,skin.Kind==SkinKind.Cloud?(done?skin.Mint:skin.Tint):Brushes.Transparent,8,new Thickness(5,0,5,0));
+                var badge=skin.Box(digit,done?skin.Mint:skin.Tint,8,new Thickness(5,0,5,0));
                 badge.Height=17;badge.MinWidth=21;
                 Children.Add(Gap(badge,left:5));
             }
@@ -318,7 +283,7 @@ internal sealed partial class Skin
             Visibility=count>0?Visibility.Visible:Visibility.Collapsed;
             string caption=compact?"未读":title;
             label.Text=caption;
-            if(digit!=null)digit.Text=count.ToString(skin.Kind==SkinKind.Jade?"00":"0");
+            if(digit!=null)digit.Text=count.ToString("0");
             else label.Text=$"{caption}  {count}";
         }
     }

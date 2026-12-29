@@ -381,7 +381,7 @@ internal sealed class DockSurface:Canvas,IDisposable
             list.Actions.Opacity=Smooth(285,Views.Width,box.Width);
             list.Body.Opacity=Smooth(.24,.88,Math.Min(p,vertical+.1));
             // Keep rows above the moving scroll cap and stone arcade.
-            if(list.Body.Opacity>0&&box.Height<large.Height&&skin.Kind is (SkinKind.RoyalSeal or SkinKind.Ghost))
+            if(list.Body.Opacity>0&&box.Height<large.Height&&skin.Kind==SkinKind.Ghost)
             {
                 double visible=box.Height-skin.BodyTop-skin.BottomInset;
                 bodyClip.Rect=new Rect(-8,0,Views.Width,Math.Max(0,visible));

@@ -49,18 +49,18 @@ internal sealed partial class TaskArt
     {
         double pace=kind.LayoutKind() switch
         {
-            SkinKind.Sand or SkinKind.Jade or SkinKind.Express=>.78,
-            SkinKind.Mango or SkinKind.Cinema or SkinKind.Ink=>.86,
+            SkinKind.Sand or SkinKind.Express=>.78,
+            SkinKind.Mango or SkinKind.Cinema=>.86,
             SkinKind.Honey or SkinKind.Silver or SkinKind.Calico=>.92,
             SkinKind.Ghost or SkinKind.Wizard or SkinKind.Orbit=>1.14,
-            SkinKind.Knight or SkinKind.RoyalSeal or SkinKind.Lion=>1.08,
+            SkinKind.Knight or SkinKind.Lion=>1.08,
             _=>1
         };
         return pace*(state switch{Signal.Input=>1.46,Signal.Approval=>1.21,Signal.Error=>1.08,_=>1.02});
     }
     internal static Pose Animate(SkinKind kind,Signal signal,double p)
     {
-        if(kind.IsBanner())kind=kind.IsGilded()?SkinKind.RoyalSeal:SkinKind.Knight;
+        if(kind.IsBanner()&&!kind.IsGilded())kind=SkinKind.Knight;
         var pose=new Pose();
         if(p<=0||p>=1)return pose;
         if(kind.IsJourney())return JourneyPose(kind,signal,p);
@@ -101,7 +101,7 @@ internal sealed partial class TaskArt
                 m.Body=Move(x:1.6*Wave(p)*floatUp,y:-2.55*floatUp);
                 m.A=Move(sy:1-.42*Wave(p,2)*floatUp,cy:9);
                 m.B=Move(y:-1.3*floatUp,sx:1+.2*Wave(p,2)*floatUp,cy:18);break;
-            case SkinKind.RoyalSeal:
+            case SkinKind.SwordPact:
                 double press=Lift(p,.55,.11);
                 m.A=Move(y:-3.4*Lift(p,.33,.22),angle:-13*hop,sx:1+.21*hop+.15*press,
                     sy:1+.21*hop-.16*press,cy:18);
@@ -110,14 +110,6 @@ internal sealed partial class TaskArt
             case SkinKind.Cloud:
                 m.A=Move(y:-4.8*Lift(p,.25,.22));m.B=Move(y:-4.8*Lift(p,.46,.22));
                 m.C=Move(y:-4.8*Lift(p,.67,.22));m.Body=Move(y:-1.2*floatUp);break;
-            case SkinKind.Jade:
-                m.A=Move(x:2.4*Lift(p,.26,.23));
-                double blink=p is >.1 and <.29 or >.52 and <.71?.08:1;
-                m.B=Move(x:1.4*Lift(p,.45),sx:blink,cx:16);break;
-            case SkinKind.Ink:
-                m.A=Move(y:-5.3*Lift(p,.31,.28),angle:-12*hop,sx:1+.16*hop,sy:1+.16*hop,cx:23,cy:25);
-                m.Body=Move(y:1.25*Lift(p,.59,.105),angle:1.85*Lift(p,.62,.16));
-                m.Light(21,22,2.6*Lift(p,.68,.15),Cream);break;
             case SkinKind.Silver:
                 m.A=Move(3.7*Lift(p,.18,.17)-4.75*Lift(p,.54,.32),3*hop-1.45*floatUp,
                     -12*Lift(p,.47,.25),cx:15,cy:11);break;
@@ -172,9 +164,6 @@ internal sealed partial class TaskArt
                 m.Body=Move(1.85*Wave(p)*floatUp,-2.5*floatUp,2.4*swing);
                 m.A=Move(angle:16*Wave(p,4)*floatUp,sy:1-.64*Math.Abs(Wave(p,3))*floatUp,cx:9,cy:13);
                 m.B=Zoom(1+.55*Lift(p,.41,.26),25,7);break;
-            case SkinKind.Polar:
-                m.A=Move(y:3.8*Lift(p,.19,.17)-3.6*Hit(p,.51,.25,.44),angle:-6*floatUp,cy:17);
-                m.Light(25,5,3.4*Lift(p,.58,.22),Blue);break;
         }
     }
 }

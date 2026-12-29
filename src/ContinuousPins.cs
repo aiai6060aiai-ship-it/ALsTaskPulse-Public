@@ -25,7 +25,7 @@ internal sealed partial class DockTransition
             bool done=!hasMark||i>0;
             bool failed=source is Border;
             var label=(TextBlock)(source is Border b?b.Child:source);
-            var color=skin.Kind==SkinKind.Jade||skin.Kind==SkinKind.Carbon?skin.Text:Skin.ColorOf("#172B48");
+            var color=skin.Kind==SkinKind.Carbon?skin.Text:Skin.ColorOf("#172B48");
             return new Pin(source,Caption(label.Text,failed?Brushes.White:done?FinishedInk:LiveInk),
                 Caption(failed?"任务结果":done?"已完成 · 未读":"进行中",color),failed?Skin.FailureBadge:done?FinishedFill:LiveFill);
         }).ToArray();
@@ -191,10 +191,7 @@ internal sealed partial class DockTransition
         new(Skin.ColorOf("#6D4EFF").Color,0),new(Skin.ColorOf("#495CEB").Color,.41),
         new(Skin.ColorOf("#377BEA").Color,.71),new(Skin.ColorOf("#1BBADB").Color,1)
     },new Point(.036,.05),new Point(.954,.847)));
-    private static readonly Brush JadeFill=Motion.Freeze(new LinearGradientBrush(
-        Skin.ColorOf("#ADFFD3").Color,Skin.ColorOf("#54EAB6").Color,48)),
-        JadeInk=Skin.ColorOf("#0D362A"),InkFill=Skin.ColorOf("#BD412B"),
-        CyanLight=Glow(0x52,22,225,219),VioletLight=Glow(0x30,168,182,253);
+    private static readonly Brush CyanLight=Glow(0x52,22,225,219),VioletLight=Glow(0x30,168,182,253);
 
     private void Banner(DrawingContext dc,Rect rect,double t,double k)
     {
@@ -209,7 +206,7 @@ internal sealed partial class DockTransition
         double radius=Mix(.282*h,18,k);
         dc.PushOpacity(a);
         dc.PushClip(new RectangleGeometry(rect,radius,radius));
-        dc.DrawRectangle(skin.Kind switch{SkinKind.Jade=>JadeFill,SkinKind.Ink=>InkFill,_=>PulseFill},null,rect);
+        dc.DrawRectangle(PulseFill,null,rect);
         if(skin.Kind==SkinKind.Cloud)
         {
             dc.PushOpacity(k);
@@ -218,7 +215,7 @@ internal sealed partial class DockTransition
             dc.Pop();
         }
         PulseStroke(dc,rect,.498+.068*k*Math.Cos(Math.PI*Smooth(.053,.784,t)),k,
-            skin.Kind==SkinKind.Jade?JadeInk:Brushes.White,Mix(h*.059,3.65,k));
+            Brushes.White,Mix(h*.059,3.65,k));
         dc.Pop();dc.Pop();
     }
     internal static void PulseStroke(DrawingContext dc,Rect r,double center,double k,Brush ink,double thickness)

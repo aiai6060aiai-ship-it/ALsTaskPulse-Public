@@ -36,7 +36,7 @@ internal static partial class Program
         foreach(var preset in Enum.GetValues<MotionPreset>())
         {
             opt.Animation=preset;opt.Left=preset is MotionPreset.Jelly or MotionPreset.Ripple or MotionPreset.Pixel;
-            opt.Palette=preset switch{MotionPreset.Jelly=>SkinKind.Jade,MotionPreset.Ripple=>SkinKind.Ink,
+            opt.Palette=preset switch{MotionPreset.Jelly=>SkinKind.Carbon,MotionPreset.Ripple=>SkinKind.Silver,
                 MotionPreset.Pixel=>SkinKind.Sand,MotionPreset.Funnel=>SkinKind.Vinyl,_=>SkinKind.Cloud};
             overlay.Theme(Skin.From(opt));
             Apply(running);StepLoop(100);
@@ -168,9 +168,9 @@ internal static partial class Program
         var active=Windows().Single();var surface=Card(active);StepLoop(125);
         var motion=(surface.Progress,surface.Velocity);
         Check(!Motion.Enabled||surface.Progress is >0 and <.8&&surface.Listening&&surface.Rate==.25,"quarter speed retains intermediate frames");
-        opt.SetRate(2);opt.Animation=MotionPreset.Jelly;opt.Palette=SkinKind.Jade;
+        opt.SetRate(2);opt.Animation=MotionPreset.Jelly;opt.Palette=SkinKind.Carbon;
         overlay.Theme(Skin.From(opt));
-        Check(motion==(surface.Progress,surface.Velocity)&&surface.Rate==2&&surface.Palette==SkinKind.Jade&&
+        Check(motion==(surface.Progress,surface.Velocity)&&surface.Rate==2&&surface.Palette==SkinKind.Carbon&&
             surface.Preset==MotionPreset.Jelly&&Windows().Single()==active,"palette and speed change preserve the in-flight trajectory");
         // Before landing, a user can open the result from the list but the
         // reading timer cannot dismiss it yet.

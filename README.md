@@ -4,9 +4,11 @@
 
 ## 下载与安装
 
-**[下载最新版](https://github.com/aiai6060aiai-ship-it/ALsTaskPulse-Public/releases/latest)**　·　[1.6.35 便携版 ZIP](https://github.com/aiai6060aiai-ship-it/ALsTaskPulse-Public/releases/download/v1.6.35/ALsTaskPulse-1.6.35-win-x64-portable.zip)　·　[1.6.35 安装包 MSIX](https://github.com/aiai6060aiai-ship-it/ALsTaskPulse-Public/releases/download/v1.6.35/ALsTaskPulse_1.6.35_x64.msix)
+**[下载最新版](https://github.com/aiai6060aiai-ship-it/ALsTaskPulse-Public/releases/latest)**　·　[1.6.36 便携版 ZIP](https://github.com/aiai6060aiai-ship-it/ALsTaskPulse-Public/releases/download/v1.6.36/ALsTaskPulse-1.6.36-win-x64-portable.zip)　·　[1.6.36 安装包 MSIX](https://github.com/aiai6060aiai-ship-it/ALsTaskPulse-Public/releases/download/v1.6.36/ALsTaskPulse_1.6.36_x64.msix)
 
 **系统要求**　64 位（x64）Windows 10（内部版本 19041 及以上）或 Windows 11。请先安装 Codex 桌面版并完成一次本地聊天。两个版本都自带 .NET 运行时，任选一个即可。
+
+[旧版 1.6.35 的下载与校验清单](https://github.com/aiai6060aiai-ship-it/ALsTaskPulse-Public/releases/tag/v1.6.35)仍可获取。
 
 使用随附的微软组件前，请阅读并确认同意[适用的组件许可条款](THIRD_PARTY_NOTICES.md)。
 
@@ -16,19 +18,19 @@
 
 ### MSIX 安装版
 
-需要 Windows 通知监听时，选择安装版并在设置中开启。这一版使用自签名证书，Windows 可能提示发布者不受信任。
+需要 Windows 通知监听时，选择安装版并在设置中开启。每个版本使用独立的自签名证书，Windows 可能提示发布者不受信任。升级时也请使用与安装包版本一致的证书。
 
-1. 将上方的 MSIX 安装包和[配套证书 `ALsTaskPulse.cer`](https://github.com/aiai6060aiai-ship-it/ALsTaskPulse-Public/releases/download/v1.6.35/ALsTaskPulse.cer)下载到同一文件夹。
-2. 在该文件夹打开 PowerShell，运行以下命令，逐项对照 [SHA-256 校验清单](https://github.com/aiai6060aiai-ship-it/ALsTaskPulse-Public/releases/download/v1.6.35/SHA256SUMS.txt)。如果校验值不一致，请停止安装。
+1. 将上方的 MSIX 安装包和[配套证书 `ALsTaskPulse.cer`](https://github.com/aiai6060aiai-ship-it/ALsTaskPulse-Public/releases/download/v1.6.36/ALsTaskPulse.cer)下载到同一文件夹。
+2. 在该文件夹打开 PowerShell，运行以下命令，逐项对照 [SHA-256 校验清单](https://github.com/aiai6060aiai-ship-it/ALsTaskPulse-Public/releases/download/v1.6.36/SHA256SUMS.txt)。如果校验值不一致，请停止安装。
 
    ```powershell
-   Get-FileHash .\ALsTaskPulse_1.6.35_x64.msix, .\ALsTaskPulse.cer |
+   Get-FileHash .\ALsTaskPulse_1.6.36_x64.msix, .\ALsTaskPulse.cer |
        Format-List Path, Hash
    ```
 
 3. **仅在信任发布者且校验通过后**，双击 `ALsTaskPulse.cer`，选择「安装证书」→「本地计算机」。
 4. 选择「将所有的证书都放入下列存储」→「浏览」→「受信任人（Trusted People）」，完成导入。请勿选择「受信任的根证书颁发机构」。详见[微软证书说明](https://learn.microsoft.com/zh-cn/windows/msix/app-installer/troubleshoot-appinstaller-issues#trusted-certificates)。
-5. 双击 `ALsTaskPulse_1.6.35_x64.msix`，选择「安装」，然后从开始菜单打开 ALsTaskPulse。
+5. 双击 `ALsTaskPulse_1.6.36_x64.msix`，选择「安装」，然后从开始菜单打开 ALsTaskPulse。
 
 ### 首次启动
 
@@ -54,7 +56,9 @@
 
 ### 皮肤与历史记录
 
-内置 113 款皮肤，涵盖简约、插画、中世纪、小丑、漫游和太空六个分类。可以单独搭配开合动效，在预览中切换任务状态。
+内置 **100 款皮肤**，分为简约（3）、插画（13）、中世纪（34）、小丑（8）、漫游（24）和太空（18）六类。每款皮肤都可以单独搭配开合动效，在预览中切换任务状态。
+
+首次使用时，皮肤管理显示「全部 100」。升级会保留你之前隐藏或永久删除的皮肤设置，因此可选数量可能少于 100。旧版选中的皮肤若已下架，程序会自动选择一款可用皮肤。
 
 <p align="center">
   <img src="docs/images/skins.png" width="60%" alt="皮肤管理窗口及任务预览">
@@ -79,7 +83,7 @@
 
 ```powershell
 .\build.ps1 -SkipPackage
-.\artifacts\1.6.35\ALsTaskPulse.exe
+.\artifacts\1.6.36\ALsTaskPulse.exe
 ```
 
 第一行还原依赖、运行基础测试并生成自包含的便携版。第二行启动程序。第一次构建需要从 NuGet 获取依赖，已缓存依赖的环境可以使用 `.\build.ps1 -Offline -SkipPackage`。
@@ -92,9 +96,9 @@
 | 核对本地 MSIX 签名和文件块 | `.\tools\Verify.ps1` |
 | 编译独立动效预览工具 | `dotnet build .\preview\PulsePreview.csproj -c Release` |
 
-构建输出位于 `artifacts\1.6.35`。桌面交互测试会创建临时窗口，请在可交互的 Windows 桌面运行。打包脚本首次使用时会下载指定版本的 Windows SDK 构建工具。每次打包都生成临时签名密钥和新的自签名证书，脚本不会为系统添加信任。一般使用可直接构建便携版。
+构建输出位于 `artifacts\1.6.36`。桌面交互测试会创建临时窗口，请在可交互的 Windows 桌面运行。打包脚本首次使用时会下载指定版本的 Windows SDK 构建工具。每次打包都生成临时签名密钥和新的自签名证书，脚本不会为系统添加信任。一般使用可直接构建便携版。
 
-主程序在 [src](src/)，测试在 [tests](tests/)，独立动效预览在 [preview](preview/)。[构建脚本](build.ps1) 使用 [打包清单](package/AppxManifest.xml) 中的版本号。
+主程序在 [src](src/)，测试在 [tests](tests/)，独立动效预览在 [preview](preview/)，其中四套示例配色只用于演示动效，不计入主程序的皮肤数量。[构建脚本](build.ps1) 使用 [打包清单](package/AppxManifest.xml) 中的版本号。
 
 ## 支持作者
 
@@ -113,7 +117,7 @@
 
 ### 取得源码和查阅声明
 
-本版的源码包为 [`ALsTaskPulse-1.6.35-source.zip`](https://github.com/aiai6060aiai-ship-it/ALsTaskPulse-Public/releases/download/v1.6.35/ALsTaskPulse-1.6.35-source.zip)。获取方式见 [SOURCE.md](SOURCE.md)。在程序托盘菜单中选择「许可与源码」，或运行 `ALsTaskPulse.exe --licenses`，可以离线查看许可和第三方声明。
+本版的源码包为 [`ALsTaskPulse-1.6.36-source.zip`](https://github.com/aiai6060aiai-ship-it/ALsTaskPulse-Public/releases/download/v1.6.36/ALsTaskPulse-1.6.36-source.zip)。获取方式见 [SOURCE.md](SOURCE.md)。在程序托盘菜单中选择「许可与源码」，或运行 `ALsTaskPulse.exe --licenses`，可以离线查看许可和第三方声明。
 
 ### 制作发行包
 

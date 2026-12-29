@@ -19,7 +19,7 @@ internal static partial class BannerArt
     internal sealed record Theme(string Name,string Rail,string Accent,int Group,int Index,
         Action<DrawingContext,int,int,double> Paint)
     {
-        internal bool Gilded=>Group is 29 or 30;
+        internal bool Gilded=>Group==29;
         internal string Asset(string role)=>$"Banners/G{Group}-{role}-{Index}";
         internal BitmapSource Image(string role)=>Skin.SkinArt(Asset(role));
         internal readonly SolidColorBrush Flag=Skin.ColorOf(Rail);
@@ -44,14 +44,7 @@ internal static partial class BannerArt
         [SkinKind.GaleGriffin]=new("烈风狮鹫","#A41D26","#BD151C",28,1,Adventure.Draw),
         [SkinKind.FoxBard]=new("吟游诗狐","#005A4D","#006557",28,2,Adventure.Draw),
         [SkinKind.RoseQueen]=new("蔷薇女王","#72205D","#941A70",28,3,Adventure.Draw),
-        [SkinKind.GoldGriffin]=new("苍金狮鹫","#203F72","#173A70",29,0,Heraldry.Draw),
-        [SkinKind.VineManor]=new("翠藤酒庄","#234F34","#1B512F",29,1,Heraldry.Draw),
         [SkinKind.SwordPact]=new("赤银剑盟","#942822","#8E1D19",29,2,Heraldry.Draw),
-        [SkinKind.ScribeAcademy]=new("紫绶书院","#482967","#52266B",29,3,Heraldry.Draw),
-        [SkinKind.FrostWolf]=new("霜狼北境","#1E3E5C","#1C4163",30,0,Northern.Draw),
-        [SkinKind.SwanCourt]=new("天鹅王庭","#7A1936","#891934",30,1,Northern.Draw),
-        [SkinKind.SerpentApothecary]=new("翠蛇药坊","#11533F","#14563E",30,2,Northern.Draw),
-        [SkinKind.SunSanctum]=new("金日圣堂","#282528","#6B3E13",30,3,Northern.Draw),
         [SkinKind.SilverPegasus]=new("银翼飞马","#134C94","#0C51B5",31,0,Legends.Draw),
         [SkinKind.ForgeDwarf]=new("炉火矮人","#A52120","#BB170E",31,1,Legends.Draw),
         [SkinKind.RabbitRanger]=new("绿林兔侠","#00584B","#006756",31,2,Legends.Draw),

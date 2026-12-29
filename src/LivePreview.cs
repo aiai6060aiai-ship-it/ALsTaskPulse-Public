@@ -104,7 +104,7 @@ internal sealed class LivePreview:Grid,IDisposable
     private static Brush Backdrop(Skin chrome)
     {
         var background=new DrawingGroup();
-        var baseColor=ColorOf(chrome.Dark?"#283344":chrome.Kind==SkinKind.Ink?"#E8E4DE":"#E3EAF6");
+        var baseColor=ColorOf(chrome.Dark?"#283344":"#E3EAF6");
         var dot=ColorOf(chrome.Dark?"#326A94AA":"#26556892");
         using(var dc=background.Open())
         {

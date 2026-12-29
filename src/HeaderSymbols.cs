@@ -12,8 +12,6 @@ internal sealed partial class TaskArt
         (Brush edge,Brush face,Brush enamel)=kind switch
         {
             SkinKind.Cloud=>(C("334B93"),Shade("FFFFFF","A2CBFF"),Blue),
-            SkinKind.Jade=>(Mint,C("0D3332"),Mint),
-            SkinKind.Ink=>(C("4D362B"),Cream,C("BC3423")),
             SkinKind.Silver=>(C("3C3F46"),Shade("FFFFFF","CDCED4"),C("F35109")),
             SkinKind.Carbon=>(C("F7D28D"),C("27242A"),C("E1B671")),
             SkinKind.Robot=>(Navy,Ice,C("FF8B3D")),
@@ -25,13 +23,12 @@ internal sealed partial class TaskArt
             SkinKind.Express=>(Navy,White,Red),
             SkinKind.Calico=>(C("401326"),Cream,C("FF7398")),
             SkinKind.Honey=>(Navy,Gold,C("FFFAE5")),
-            SkinKind.Polar=>(C("0B3174"),Ice,Blue),
             SkinKind.Knight=>(Navy,Shade("F8FFFF","829DD0"),Gold),
             SkinKind.Jester=>(Plum,Gold,Red),
             SkinKind.Lion=>(Cream,Brass,Wine),
             SkinKind.Wizard=>(Plum,Moon,Gold),
             SkinKind.Ghost=>(GhostLight,C("355479"),Cream),
-            SkinKind.RoyalSeal=>(C("FFEBB2"),Wine,Brass),
+            SkinKind.SwordPact=>(C("FFEBB2"),Wine,Brass),
             _=>throw new ArgumentOutOfRangeException(nameof(kind))
         };
         if(identity.IsGilded())(edge,face,enamel)=(C("FFD575"),BannerArt.Catalog[identity].Flag,Brass);
@@ -40,7 +37,7 @@ internal sealed partial class TaskArt
             var paint=JourneyCatalog.Get(identity).Paint;
             (edge,face,enamel)=(paint.Dark?paint.Border:Navy,paint.Night,paint.Tool);
         }
-        bool fine=kind is SkinKind.Cloud or SkinKind.Jade or SkinKind.Ink or SkinKind.Carbon or SkinKind.Silver;
+        bool fine=kind is SkinKind.Cloud or SkinKind.Carbon or SkinKind.Silver;
         double w=fine?1.9:2.3;
         if(mark==Mark.History)
         {
@@ -65,7 +62,7 @@ internal sealed partial class TaskArt
             var head=kind switch
             {
                 SkinKind.Knight=>identity.IsBanner()?BannerArt.Catalog[identity].Flag:Ruby,SkinKind.Honey=>edge,
-                SkinKind.Jade or SkinKind.Ghost or SkinKind.Carbon=>face,
+                SkinKind.Ghost or SkinKind.Carbon=>face,
                 _=>enamel
             };
             if(kind==SkinKind.Calico)
@@ -83,7 +80,6 @@ internal sealed partial class TaskArt
                 Line("M10.5,5.6 H16",White,1.55);
             if(kind==SkinKind.Honey)Line("M13,4 V8 M19,4 V8",Gold,2.7);
             if(kind==SkinKind.Cinema)Line("M9,4.5 L12,8 M14.5,4.5 L17.5,8 M20,4.5 L23,8",Cream,1.9);
-            if(kind==SkinKind.Polar)Line("M11,4.5 L9,8 M17,4.5 L15,8 M23,4.5 L21,8",White,2.1);
             if(kind==SkinKind.Ghost)Spark(16,12,5.5,GhostLight);
             else if(kind==SkinKind.Knight)Circle(16,15.2,3.35,Brass,Navy,1.55);
             else if(kind==SkinKind.Express)Line("M10,17 H22",enamel,2.8);
@@ -97,7 +93,7 @@ internal sealed partial class TaskArt
             Path("M12,2 H20 V6 H25 V11 H30 V21 H25 V26 H20 V30 H12 V26 H7 V21 H2 V11 H7 V6 H12Z",face,edge,w);
         else
         {
-            int teeth=kind is SkinKind.Honey or SkinKind.Jade or SkinKind.Ghost or SkinKind.Robot?6:8;
+            int teeth=kind is SkinKind.Honey or SkinKind.Ghost or SkinKind.Robot?6:8;
             var gear=new StreamGeometry();
             using(var g=gear.Open())
             {
@@ -119,7 +115,7 @@ internal sealed partial class TaskArt
         }
         switch(kind)
         {
-            case SkinKind.Ink:case SkinKind.Sand:
+            case SkinKind.Sand:
                 Box(11,11,10,10,0,enamel,edge,1.75);Box(14,14,4,4,0,face);break;
             case SkinKind.Jester:
                 Path("M16,8 L22,16 16,24 10,16Z",enamel,edge,2);break;
@@ -132,7 +128,7 @@ internal sealed partial class TaskArt
                 Circle(16,11,2.2,edge);Circle(21.5,14,2.2,edge);break;
             case SkinKind.Lion:
                 Circle(16,16,7.7,Wine);Crown(16,16,.96,Wine);break;
-            case SkinKind.Silver:case SkinKind.Carbon:case SkinKind.Jade:case SkinKind.Cloud:
+            case SkinKind.Silver:case SkinKind.Carbon:case SkinKind.Cloud:
                 Circle(16,16,5.3,null,edge,2);Circle(16,16,2.3,enamel);break;
             default:
                 Circle(16,16,6,enamel,edge,2.1);

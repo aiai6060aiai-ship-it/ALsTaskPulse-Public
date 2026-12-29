@@ -43,7 +43,7 @@ internal static partial class Program
         foreach(var preset in Enum.GetValues<MotionPreset>())
         {
             opt.Animation=preset;opt.Left=preset is MotionPreset.Ripple or MotionPreset.Funnel;
-            opt.Palette=preset switch{MotionPreset.Jelly=>SkinKind.Jade,MotionPreset.Ripple=>SkinKind.Ink,_=>SkinKind.Cloud};
+            opt.Palette=preset switch{MotionPreset.Jelly=>SkinKind.Carbon,MotionPreset.Ripple=>SkinKind.Silver,_=>SkinKind.Cloud};
             var work=Desktop.ScreenFor(opt).WorkingArea;
             opt.Position=System.Windows.Forms.Cursor.Position.Y<work.Top+work.Height/2?.77:.23;
             overlay.Theme(Skin.From(opt));StepLoop(100);

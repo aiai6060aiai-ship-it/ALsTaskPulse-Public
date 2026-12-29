@@ -14,7 +14,7 @@ internal static partial class Program
     // into the preview projects, local user settings, or live task history.
     private static void BannerChecks()
     {
-        var saved=new Settings{Palette=SkinKind.Express,PermanentlyDeletedSkins=[SkinKind.Jade,SkinKind.Ink,SkinKind.RoyalSeal]};
+        var saved=new Settings{Palette=SkinKind.Express,PermanentlyDeletedSkins=[SkinKind.Carbon,SkinKind.Silver,SkinKind.Lion]};
         foreach(var kind in SkinCatalog.All.Where(k=>k.IsBanner()))
         {
             var draft=new SkinSelection(saved);
@@ -22,7 +22,7 @@ internal static partial class Program
             var read=JsonSerializer.Deserialize<Settings>(JsonSerializer.Serialize(saved))!;
             read.Validate();
             Check(new SkinSelection(read).Count==SkinCatalog.All.Length-3&&read.Palette==kind&&read.PermanentlyDeletedSkins!.SetEquals(
-                [SkinKind.Jade,SkinKind.Ink,SkinKind.RoyalSeal]),kind+" saves without restoring older removals");
+                [SkinKind.Carbon,SkinKind.Silver,SkinKind.Lion]),kind+" saves without restoring older removals");
             var skin=Skin.From(read);
             int[] Frame(int row,double t,bool run=true)
             {

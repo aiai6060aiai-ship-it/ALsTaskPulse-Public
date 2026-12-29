@@ -40,13 +40,13 @@ internal sealed partial class TaskArt
         {
             context.DrawRectangle(Brushes.Transparent,null,new(0,0,32,32));
             var art=new TaskArt(context);
-            if(mark is Mark.Pin or Mark.Gear or Mark.History)art.Tool(kind.IsGilded()?SkinKind.RoyalSeal:kind.LayoutKind(),mark,kind);
+            if(mark is Mark.Pin or Mark.Gear or Mark.History)art.Tool(kind.IsGilded()?kind:kind.LayoutKind(),mark,kind);
             else if(kind.IsJourney()&&mark==Mark.Complete)JourneyCatalog.Get(kind).Draw(context,GlyphRole.Complete,0,0,false);
             else if(kind.IsBanner())art.BannerNotice(BannerArt.Catalog[kind],mark);
             else if(kind.IsHeart())art.HeartSymbol(kind,mark);
             else if(kind==SkinKind.WingedAce)art.AceSymbol(mark);
-            else if(kind is >=SkinKind.Knight and <=SkinKind.RoyalSeal)art.Heraldry(kind,mark);
-            else if(kind is SkinKind.Cloud or SkinKind.Jade or SkinKind.Ink or SkinKind.Silver or SkinKind.Carbon)
+            else if(kind is >=SkinKind.Knight and <=SkinKind.Ghost)art.Heraldry(kind,mark);
+            else if(kind is SkinKind.Cloud or SkinKind.Silver or SkinKind.Carbon)
                 art.Classic(kind,mark);
             else art.Illustration(kind,mark);
         }

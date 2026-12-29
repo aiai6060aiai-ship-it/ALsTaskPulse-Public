@@ -13,10 +13,10 @@ internal static partial class Program
     {
         var app=new Application{ShutdownMode=ShutdownMode.OnExplicitShutdown};
         var settings=new Settings{Palette=SkinKind.Express,IconSize=38,IconFps=120,
-            DeletedSkins=[SkinKind.Polar],PermanentlyDeletedSkins=[SkinKind.Ink,SkinKind.Jade]};
+            DeletedSkins=[SkinKind.Vinyl],PermanentlyDeletedSkins=[SkinKind.Silver,SkinKind.Carbon]};
         var kinds=SkinCatalog.All.Where(k=>k.IsJourney()).ToArray();
-        Check(kinds.Length==44&&kinds.Count(k=>k.Group()=="漫游")==24&&kinds.Count(k=>k.Group()=="太空")==20&&
-            kinds.Count(k=>new Skin(k).Dark)==16,"11 sets, 28 light and 16 dark designs");
+        Check(kinds.Length==42&&kinds.Count(k=>k.Group()=="漫游")==24&&kinds.Count(k=>k.Group()=="太空")==18&&
+            kinds.Count(k=>new Skin(k).Dark)==14,"28 light and 14 dark journey designs");
         var logos=new HashSet<string>();
         static string Render(Skin skin,GlyphRole role,int index,double time,bool moving=true,bool header=false)
         {
@@ -41,7 +41,7 @@ internal static partial class Program
             var read=JsonSerializer.Deserialize<Settings>(JsonSerializer.Serialize(settings))!;
             read.Validate();
             Check(read.Palette==kind&&new SkinSelection(read).Count==SkinCatalog.All.Length-3&&
-                read.DeletedSkins!.SetEquals([SkinKind.Polar])&&read.PermanentlyDeletedSkins!.SetEquals([SkinKind.Jade,SkinKind.Ink])&&
+                read.DeletedSkins!.SetEquals([SkinKind.Vinyl])&&read.PermanentlyDeletedSkins!.SetEquals([SkinKind.Carbon,SkinKind.Silver])&&
                 read.IconSize==38&&read.IconFps==120,kind+" persists with existing deletions and preferences");
             var skin=Skin.From(read);
             var art=skin.Journey!;

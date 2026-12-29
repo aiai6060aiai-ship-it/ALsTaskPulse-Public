@@ -88,18 +88,6 @@ internal sealed partial class TaskArt
                     Circle(15,18, .8,Cream);Circle(18,18,.8,Cream);
                 });
                 break;
-            case SkinKind.RoyalSeal:
-                Tilt(-5);
-                FoldedLetter(Shade("F6DAA0","D7903C"),Vellum,Bronze,C("9C5628"));
-                Line("M4.5,11 L16,20 27.5,11 M4,24 H28",Cream,1);
-                Path("M12,18 L9,29 14.5,26 16,23 20.5,29 22.8,27 20,18Z",Wine,Bronze,1.2);
-                Part(1,()=>
-                {
-                    Circle(16,18,6.6,Shade("EF5242","840B19"),Bronze,1.4);
-                    Circle(16,18,5.15,null,C("FFAB55"),.9);
-                    Crown(16,18.4,.75,Wine);
-                });dc.Pop();
-                break;
         }
     }
 
@@ -136,14 +124,6 @@ internal sealed partial class TaskArt
                 Path("M5,27 V16 Q5,10 16,8 Q27,10 27,16 V27 Q16,31 5,27Z",Shade("92B8DD","445C83"),Navy,2);
                 Path("M9,26 V17 Q9,13 16,11 Q23,13 23,17 V26Z",C("1C334F"),GhostLight,1.3);
                 Keyhole(GhostLight,16,19,2.8);break;
-            case SkinKind.RoyalSeal:
-                Tilt(44);
-                Path("M14,12 H18 V22 H23 V25 H20 V27 H23 V30 H14Z",Brass,Bronze,1.5);
-                Line("M16,15 V27",Cream,1.2);
-                Circle(16,9,7.3,Brass,Bronze,1.5);Circle(16,9,5,null,Cream,1.2);
-                Part(1,()=>{Circle(16,9,4,Ruby,Bronze,1.15);Spark(16,9,3.3,Gold);});
-                Line("M12.8,17 H19.2",Bronze,2.6);Line("M13,16.5 H19",Gold,1.25);dc.Pop();
-                Spark(7,6.4,3,C("DA941E"));break;
         }
     }
 
@@ -184,12 +164,6 @@ internal sealed partial class TaskArt
                 Path("M5,27 V15 Q5,5 16,5 Q27,5 27,15 V28 L21,25 16,29 11,25Z",Shade("FFE5D2","FF7889"),Navy);
                 Cross(Navy,11.5,15,2.1,1.7);Cross(Navy,20.5,15,2.1,1.7);
                 Part(1,()=>Oval(16,21,2.1,2.8,Navy));break;
-            case SkinKind.RoyalSeal:
-                Part(1,()=>Path("M9,19 L5,30 11,27 14,30 16,19 M18,19 L21,30 24,27 28,29 24,17",Wine,Bronze,1.2));
-                Circle(16,14.5,12,Shade("FFCF72","A6581E"),Bronze,1.5);
-                Circle(16,14.5,9.7,Shade("DD3942","830B18"),Gold,1.25);
-                Circle(16,14.5,8.2,null,Wine,1.2);
-                Part(2,()=>Cross(Cream,16,14.5,4.1,2.7));break;
         }
     }
 }

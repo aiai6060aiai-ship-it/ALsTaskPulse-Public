@@ -69,8 +69,8 @@ internal static partial class Program
             "entry demo starts beyond the clipped screen without playing the drawer collapse");
         StepLoop(95);
         var entry=dock.Outline;
-        rate.Value=1.25;Choose("纸墨朱");
-        Check(dock.Outline==entry&&dock.Rate==1.25&&dock.Palette==SkinKind.Ink,
+        rate.Value=1.25;Choose("雾银刻度");
+        Check(dock.Outline==entry&&dock.Rate==1.25&&dock.Palette==SkinKind.Silver,
             "badge recolors and retimes without restarting its entrance");
         Choose("屏幕左侧");Click("图标入场");
         Check(!Motion.Enabled||dock.Outline.Right< -9,"replay mirrors to the selected edge");
@@ -88,8 +88,8 @@ internal static partial class Program
         Check(toast.Open&&toast.Preset==MotionPreset.Silk&&toast.Palette==SkinKind.Cloud&&!toast.IsHitTestVisible&&
             !app.Windows.OfType<Flyout>().Any(),"completion preview uses a non-interactive card inside settings");
         var motion=(toast.Progress,toast.Velocity);
-        Choose("黑曜青");Choose("D 层叠涟漪");rate.Value=1.55;
-        Check(toast.Preset==MotionPreset.Ripple&&toast.Palette==SkinKind.Jade&&toast.Rate==1.55&&
+        Choose("炭黑时计");Choose("D 层叠涟漪");rate.Value=1.55;
+        Check(toast.Preset==MotionPreset.Ripple&&toast.Palette==SkinKind.Carbon&&toast.Rate==1.55&&
             motion==(toast.Progress,toast.Velocity)&&Motion.Rate==1,"notification preview restyles and retimes in place");
         Choose("云瓷白");Choose("A 柔滑舒展");rate.Value=1;
         StepLoop(620);
@@ -103,16 +103,16 @@ internal static partial class Program
         rate.Value=1.25;
         Check(!Motion.Enabled||toast.Open&&dock.Open,"speed changes replay the last notification demonstration");
         Click("贴边开合");rate.Value=1;Settle();
-        Choose("黑曜青");
-        Check(dock.Palette==SkinKind.Jade&&!preview.Playing,"palette updates on selection before saving");
+        Choose("炭黑时计");
+        Check(dock.Palette==SkinKind.Carbon&&!preview.Playing,"palette updates on selection before saving");
         Choose("C 果冻回弹");
         Check(dock.Preset==MotionPreset.Jelly&&(!Motion.Enabled||!dock.Open&&dock.Moving),"curve selection plays a full dock demonstration");
         StepLoop(42);
         double p=dock.Progress,v=dock.Velocity;
         for(int i=5;i<=40;i++)rate.Value=i/20d;
         Check(dock.Rate==2&&p==dock.Progress&&v==dock.Velocity&&Motion.Rate==1,"36 speed values keep the running trajectory and leave global clocks alone");
-        Choose("纸墨朱");
-        Check(dock.Palette==SkinKind.Ink&&p==dock.Progress&&v==dock.Velocity,"recoloring preserves the current edge position and velocity");
+        Choose("雾银刻度");
+        Check(dock.Palette==SkinKind.Silver&&p==dock.Progress&&v==dock.Velocity,"recoloring preserves the current edge position and velocity");
         Choose("D 层叠涟漪");
         Check(dock.Preset==MotionPreset.Ripple&&p==dock.Progress&&v==dock.Velocity,"changing preset in flight keeps momentum");
         Settle();
@@ -123,7 +123,7 @@ internal static partial class Program
         Check(dock.Rate==1&&rate.Value==1&&dock.Open,"reset immediately restores normal playback");
         Click("列表收放");StepLoop(55);
         var h=dock.DisplayHeight;double speed=dock.HeightVelocity;
-        Choose("黑曜青");
+        Choose("炭黑时计");
         Check((!Motion.Enabled||h>341&&speed!=0)&&Math.Abs(h-dock.DisplayHeight)<.001&&speed==dock.HeightVelocity,
             "changing skin retains live height and velocity during a fold");
         Settle();

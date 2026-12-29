@@ -312,7 +312,7 @@ internal static partial class Program
         t.Apply(Snap(Enumerable.Range(0,9).Select(i=>TaskAt(i,i<3?Phase.Completed:Phase.Running))));
         var cards=Skin.Stack(t.Visible.Select(c=>(UIElement)Skin.Gap(v.Toast(c.Event),12,6,12,6)).ToArray());
         SaveImage(Skin.Line(Skin.Gap(v.Drawer(false,900),12,12,12,12),cards,Skin.Gap(v.Handle(),12,12,12,12)),"cards.png");
-        SaveImage(Skin.Gap(new Views(t,new(SkinKind.Jade)).Drawer(false,900),12,12,12,12),"dark.png");
+        SaveImage(Skin.Gap(new Views(t,new(SkinKind.Carbon)).Drawer(false,900),12,12,12,12),"dark.png");
         Check(File.Exists(Path.Combine(Dir,"cards.png")),"light, dark, folded, expanded and stacked WPF views");
         var sample=Model();
         sample.Options.Pinned=false;

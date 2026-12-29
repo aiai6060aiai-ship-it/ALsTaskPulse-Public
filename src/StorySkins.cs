@@ -24,7 +24,6 @@ internal sealed partial class Skin
         [SkinKind.Express]=new("#FFFFFF","#091E35","#BDCCDE","#D50025","#DC0027","#FFEC18","#0C2847","#071D38","#FFEF22"),
         [SkinKind.Calico]=new("#FFA6C1","#380F21","#FFCCD9","#B41548","#FF97B6","#FFAF53","#FFEDF2","#19121B",text:"#261220",sub:"#695868"),
         [SkinKind.Honey]=new("#FFCF32","#121119","#CACFD5","#914400","#FFBF00","#96DDFF","#FFFAEF","#13131B",text:"#13131B"),
-        [SkinKind.Polar]=new("#FFFFFF","#071E49","#A7D3FF","#0755CD","#0057E5","#F12233","#E2F3FF","#061E48",text:"#081E48",sub:"#405C82"),
         [SkinKind.Knight]=new("#DCE0ED","#0B1933","#B8C2D5","#B30916","#FFC936","#BA0917","#FFFFFF","#0B1933"),
         [SkinKind.Jester]=new("#FFF6E6","#291447","#9565BA","#FFDB49","#FFCA29","#EE2937","#412963","#FFD21D","#FFF9FF","#FFFBFF","#D6C4EF","#291646"),
         [SkinKind.Lion]=new("#A60018","#FFF9EA","#D1D2D7","#AA0016","#FFBA15","#AF1026","#FFFFFF","#9E0011",
@@ -32,8 +31,6 @@ internal sealed partial class Skin
         [SkinKind.Wizard]=new("#B29CFB","#171432","#665691","#D5BEFF","#FFD34E","#FFCE42","#1C193F","#C5ADFF","#FFDF64","#FFFFFF","#D3CAEF","#171330"),
         [SkinKind.Ghost]=new("#283B59","#FFF6E2","#7395B8","#95F3D0","#96F7D4","#FFEE91","#19263A","#FFEB80",
             text:"#F8FCFF",sub:"#BFD7F1",paper:"#131E32"),
-        [SkinKind.RoyalSeal]=new("#881125","#FFF5DF","#BA905C","#8C0E15","#8F0B19","#8F0B19",
-            "#F8EDDC","#870C12",text:"#341907",sub:"#765334",paper:"#FAF0E2")
     };
     private readonly BannerArt.Theme? banner;
     internal bool Gilded=>banner?.Gilded==true;
@@ -58,9 +55,7 @@ internal sealed partial class Skin
     private readonly StoryColors? story;
     private Brush BadgeInk(bool done)=>Gilded?story!.Title:Layout switch
     {
-        SkinKind.RoyalSeal=>story!.Title,
         SkinKind.Knight or SkinKind.Lion=>done?Gilt:Brushes.White,
-        SkinKind.Polar when done=>Ruby,
         SkinKind.Ghost=>done?story!.End:Blue,
         SkinKind.Jester=>done?Text:Gilt,
         SkinKind.Express when Journey!=null&&done=>story!.End,
@@ -69,18 +64,16 @@ internal sealed partial class Skin
     };
     private Brush BadgeRule=>Layout switch
     {
-        SkinKind.RoyalSeal=>ColorOf("#E8B553"),
         SkinKind.Knight or SkinKind.Lion=>Gilt,
-        SkinKind.Polar=>Brushes.Transparent,
         SkinKind.Express when Journey!=null=>Journey.Paint.Route,
         SkinKind.Cinema=>Night,
         SkinKind.Jester or SkinKind.Wizard=>Lilac,
         _=>Blue
     };
     internal bool Story=>story!=null;
-    internal int BodyTop=>Kind==SkinKind.RoyalSeal||Gilded?74:65;
-    internal int DividerHeight=>Kind==SkinKind.RoyalSeal?17:13;
-    internal int BottomInset=>Gilded?25:Kind switch{SkinKind.Ghost=>34,SkinKind.RoyalSeal=>21,_=>9};
+    internal int BodyTop=>Gilded?74:65;
+    internal int DividerHeight=>13;
+    internal int BottomInset=>Gilded?25:Kind==SkinKind.Ghost?34:9;
     internal SolidColorBrush DoneText=>Layout==SkinKind.Express?Brushes.White:Kind==SkinKind.Vinyl?Ivory:Text;
     internal SolidColorBrush DoneSub=>Journey!=null?Journey.Paint.Soft:Kind==SkinKind.Express?ExpressSub:Kind==SkinKind.Vinyl?Rose:Sub;
     internal SolidColorBrush FailureInk=>Layout is SkinKind.Express or SkinKind.Vinyl?ColorOf("#FFD9D9"):Red;
@@ -176,7 +169,6 @@ internal sealed partial class Skin
             (SkinKind.Knight,_) or (SkinKind.Lion,true) or (SkinKind.Wizard,true) or (SkinKind.Jester,true)=>36,
             (SkinKind.Express,true)=>30,
             (SkinKind.Ghost,false)=>37,
-            (SkinKind.RoyalSeal,false)=>44,(SkinKind.RoyalSeal,true)=>39,
             _=>33
         };
         double tilt=0,y=0;
@@ -197,7 +189,6 @@ internal sealed partial class Skin
                 case SkinKind.Jester:
                     double jump=Beat(Cycle(clock/2.4));
                     tilt=15*jump-7*Beat(Cycle(clock/2.4-.12));y=-3.25*jump;break;
-                case SkinKind.RoyalSeal: tilt=-3*Beat(u);y=-1.23*Beat(u);break;
             }
         }
         dc.PushTransform(new RotateTransform(tilt,16,16));

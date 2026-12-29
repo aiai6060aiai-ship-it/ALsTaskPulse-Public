@@ -25,13 +25,37 @@ internal static partial class Program
     }
     private static void AppearanceMigration()
     {
-        Check(Enum.GetValues<SkinKind>().Select(p=>(int)p).SequenceEqual(Enumerable.Range(1,113))&&
-            (int)SkinKind.Lion==18&&(int)SkinKind.Ghost==20&&(int)SkinKind.RoyalSeal==21&&
+        int[] retired=[2,3,15,21,34,35,37,38,39,40,41,112,113];
+        var supported=Enumerable.Range(1,113).Except(retired).ToArray();
+        Check(SkinCatalog.All.Select(p=>(int)p).SequenceEqual(supported)&&
+            (int)SkinKind.Lion==18&&(int)SkinKind.Ghost==20&&(int)SkinKind.SwordPact==36&&
             (int)SkinKind.WingedHeart==22&&(int)SkinKind.HeartRocket==23&&(int)SkinKind.LoveLetter==24&&
             (int)SkinKind.WingedAce==25&&(int)SkinKind.CrownWax==26&&(int)SkinKind.GemMole==69&&
-            (int)SkinKind.CitrusBus==70&&(int)SkinKind.Spacewalk==94&&(int)SkinKind.SproutPlanet==113&&
+            (int)SkinKind.CitrusBus==70&&(int)SkinKind.Spacewalk==94&&(int)SkinKind.LightGlass==111&&
             Enum.GetValues<MotionPreset>().Select(m=>(int)m).SequenceEqual(new[]{1,3,4,15,16,61,64,75,89}),
             "retired IDs are absent and all remaining persisted IDs are stable");
+            var fresh=new SkinSelection(new Settings());
+            Check(fresh.Count==100&&fresh.Deleted.Count==0&&fresh.PermanentlyDeleted!.Count==0,
+                "a fresh install has exactly 100 skins and an empty trash");
+            foreach(var id in retired)
+            {
+                var oldId=(SkinKind)id;
+                var migrated=new Settings{Palette=oldId,DeletedSkins=[oldId,SkinKind.Cloud],
+                    PermanentlyDeletedSkins=[oldId,SkinKind.Silver]};
+                migrated.Validate();
+                var selection=new SkinSelection(migrated);
+                selection.Select(oldId);
+                Check(selection.Count==98&&selection.Selected==SkinKind.Robot&&!selection.IsAvailable(oldId)&&
+                    migrated.Palette==SkinKind.Robot&&migrated.DeletedSkins!.SetEquals([SkinKind.Cloud])&&
+                    migrated.PermanentlyDeletedSkins!.SetEquals([SkinKind.Silver]),
+                    $"retired ID {id} cannot be selected or counted twice after an upgrade");
+            }
+            var previous=new Settings{Palette=SkinKind.LightGlass,DeletedSkins=[SkinKind.FoxBard],
+                PermanentlyDeletedSkins=retired.Select(i=>(SkinKind)i).ToHashSet()};
+            previous.Validate();
+            Check(previous.PermanentlyDeletedSkins==null&&previous.Palette==SkinKind.LightGlass&&
+                previous.DeletedSkins!.SetEquals([SkinKind.FoxBard])&&new SkinSelection(previous).Count==99,
+                "valid high IDs and recoverable choices survive upgrade");
         var legacy=JsonSerializer.Deserialize<Settings>("""{"Pinned":false,"Rows":4,"Dark":true,"Aliases":{"sample":"测试"}}""")!;
         legacy.Validate();
         var saved=JsonSerializer.SerializeToElement(legacy);
@@ -40,7 +64,7 @@ internal static partial class Program
             !saved.TryGetProperty("Aliases",out _)&&!saved.TryGetProperty("Dark",out _)&&
             saved.GetProperty("Animation").GetInt32()==1&&saved.GetProperty("Palette").GetInt32()==1,
             "old aliases and brightness are ignored while pin mode and default theme survive migration");
-        foreach(int palette in Enumerable.Range(0,SkinCatalog.All.Length+1))
+        foreach(int palette in Enumerable.Range(0,114))
         foreach(int motion in new[]{0,1,3,4,15,16})
         {
             var raw=JsonSerializer.Serialize(new{Palette=palette,Animation=motion,Dark=false,AnimationSpeed=1.25,
@@ -48,7 +72,7 @@ internal static partial class Program
             var options=JsonSerializer.Deserialize<Settings>(raw)!;
             options.Validate();
             var read=JsonSerializer.Deserialize<Settings>(JsonSerializer.Serialize(options))!;
-            Check((int)read.Palette==Math.Max(1,palette)&&(int)read.Animation==Math.Max(1,motion)&&
+            Check((int)read.Palette==(supported.Contains(palette)?palette:1)&&(int)read.Animation==Math.Max(1,motion)&&
                 read.Rate==1.25&&read.IconFps==120&&read.Seconds==30&&read.Listen&&read.Left&&!read.Pinned,
                 $"saved palette {palette} and motion {motion} migrate independently and retain other preferences");
         }
@@ -117,12 +141,12 @@ internal static partial class Program
             "independent motion and skin pickers with Silk and Cloud by default");
         Check(!choices.Any(r=>r.GroupName=="原版明暗"||r.Content is "原版" or "原版 Q 弹" or "跟随系统" or "浅色" or "深色")&&
             !Nodes<TextBlock>(dialog).Any(l=>l.Text.Contains("原版")),"no retired options or brightness controls");
-        ChooseMotion(dialog,"D 层叠涟漪");ChooseSkin(dialog,"纸墨朱");
+        ChooseMotion(dialog,"D 层叠涟漪");ChooseSkin(dialog,"雾银刻度");
         Rate(dialog).Value=1.6;ClickLabel(dialog,"取消");Pump(55);
         Check(changes==0&&opt.Animation==MotionPreset.Silk&&opt.Palette==SkinKind.Cloud&&opt.Rate==1,"cancel leaves all three preferences unchanged");
         var expected=new[]{("A 柔滑舒展","云瓷白",MotionPreset.Silk,SkinKind.Cloud,1.35),
-            ("C 果冻回弹","黑曜青",MotionPreset.Jelly,SkinKind.Jade,1.0),
-            ("D 层叠涟漪","纸墨朱",MotionPreset.Ripple,SkinKind.Ink,.8),
+            ("C 果冻回弹","炭黑时计",MotionPreset.Jelly,SkinKind.Carbon,1.0),
+            ("D 层叠涟漪","雾银刻度",MotionPreset.Ripple,SkinKind.Silver,.8),
             ("A 柔滑舒展","晴空助手",MotionPreset.Silk,SkinKind.Robot,1.25),
             ("O 像素拼合","星环漫游",MotionPreset.Pixel,SkinKind.Orbit,1.2),
             ("C 果冻回弹","雾银刻度",MotionPreset.Jelly,SkinKind.Silver,1.15),
@@ -135,7 +159,7 @@ internal static partial class Program
             ("P 弧面收放","怦然来信",MotionPreset.Funnel,SkinKind.LoveLetter,1.0),
             ("D 层叠涟漪","黑桃飞翼",MotionPreset.Ripple,SkinKind.WingedAce,.8),
             ("A 柔滑舒展","松林列车",MotionPreset.Silk,SkinKind.ForestTrain,1),
-            ("C 果冻回弹","锦鲤逐星",MotionPreset.Jelly,SkinKind.StellarKoi,1.1),
+            ("C 果冻回弹","流光沙漏",MotionPreset.Jelly,SkinKind.LightGlass,1.1),
             ("BI 斜弧舒展","赤羽骑士",MotionPreset.ArcLift,SkinKind.Knight,1.2),
             ("BL 悬面回正","赤羽骑士",MotionPreset.GlidePlane,SkinKind.Knight,1.0),
             ("BW 脉线舒展","赤羽骑士",MotionPreset.PulseBanner,SkinKind.Knight,1.15),
@@ -213,8 +237,6 @@ internal static partial class Program
             Check(surface.DisplayHeight==557&&hitRows==6,$"{mode}: insert at top ({overlay.PanelMode}, {surface.DisplayHeight}, {hitRows})");
             Apply(running);Wait();Toggle();Wait();
             Check(surface.DisplayHeight==395&&Nodes<Button>(win).Count(v=>v.Tag is string&&Inside(v))==3,$"{mode}: remove and fold");
-            if(kind==SkinKind.Ink)
-                Check(Nodes<Views.LiveRow>(win).Select(row=>row.Ordinal!.Text).SequenceEqual(new[]{"01","02","03"}),"ink row numbers track insertion and removal");
             dialog=SettingsWindow();SaveImageClone(dialog,$"settings-{kind}.png");
             Check(Nodes<MotionField>(dialog).Single().Value.Selected==mode&&Nodes<TextBlock>(dialog).Any(l=>l.Text==palette)&&Math.Abs(Rate(dialog).Value-speed)<.001,$"{kind}: reopen settings restores choice");
             ClickLabel(dialog,"取消");AutoHide();

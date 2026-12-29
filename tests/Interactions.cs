@@ -29,7 +29,7 @@ internal static partial class Program
         var t=Model();t.Options.Pinned=false;
         var chats=StudioTasks();
         t.Apply(Snap(chats));
-        var day=new Views(t,new(SkinKind.Cloud));var night=new Views(t,new(SkinKind.Jade));
+        var day=new Views(t,new(SkinKind.Cloud));var night=new Views(t,new(SkinKind.Carbon));
         var left=day.Drawer(false,800);var right=night.Drawer(false,800);
         var card=new Notice(chats[3].Key,Signal.Success,chats[3].Id,now,[chats[3].Id],chats[3].Turn);
         SaveImage(Skin.Line(Skin.Gap(left,16,16,12,16),Skin.Gap(right,12,16,16,16)),"overview.png");
@@ -123,7 +123,7 @@ internal static partial class Program
             "right-click sync is selected by default");
         Seg(settings,local).IsChecked=true;
         var startup=Nodes<CheckBox>(settings).First();startup.IsChecked=!startup.IsChecked;
-        ChooseSkin(settings,"黑曜青");Seg(settings,"屏幕右侧").IsChecked=true;
+        ChooseSkin(settings,"炭黑时计");Seg(settings,"屏幕右侧").IsChecked=true;
         var slider=Nodes<Slider>(settings).First();slider.Value=31;Pump(160);
         var thumb=Nodes<Thumb>(slider).Single();
         Check(thumb.TranslatePoint(new Point(0,0),slider).X>slider.ActualWidth*.6&&Nodes<TextBlock>(settings).Any(x=>x.Text=="31 字"),
@@ -132,9 +132,9 @@ internal static partial class Program
         Check(!t.Options.KeepCodexUnread&&t.Options.Startup&&t.Options.Palette==old&&t.Options.Left&&t.Options.Letters==8,"cancel preserves preferences after toggle and segment changes");
         dialog.Settings();Pump(215);settings=Dialog();
         Seg(settings,local).IsChecked=true;
-        ChooseSkin(settings,"黑曜青");Seg(settings,"固定展开").IsChecked=true;
+        ChooseSkin(settings,"炭黑时计");Seg(settings,"固定展开").IsChecked=true;
         Click(Find(settings,"保存设置"));Pump();
-        Check(t.Options.Palette==SkinKind.Jade&&outline.Palette==SkinKind.Jade&&t.Options.Pinned&&o.PanelMode=="drawer","theme and pin applied from gallery and settings");
+        Check(t.Options.Palette==SkinKind.Carbon&&outline.Palette==SkinKind.Carbon&&t.Options.Pinned&&o.PanelMode=="drawer","theme and pin applied from gallery and settings");
         dialog.Settings();Pump();SaveImageClone(Dialog(),"preferences-dark.png");
         Check(t.Options.KeepCodexUnread&&Seg(Dialog(),local).IsChecked==true,"local-only action survives saving and reopening settings");
         dialog.Close();

@@ -21,26 +21,11 @@ internal sealed partial class Skin
             return;
         }
         if(Kind==SkinKind.Carbon){Watch(d,p,moving);return;}
-        if(moving&&Kind==SkinKind.Ink){Stamp(d,Cycle(2*p));return;}
-        double radius=Kind==SkinKind.Ink?4.4:10.3;
+        const double radius=10.3;
         d.DrawRoundedRectangle(MarkFill,null,new Rect(0,0,32,32),radius,radius);
         if(!moving)
         {
-            PulseLine(d,Kind==SkinKind.Jade?JadeInk:Brushes.White,2.32,1,0,false,.96);
-            return;
-        }
-        if(Kind==SkinKind.Jade)
-        {
-            // An asymmetric VU ladder with peak indicators on the downstroke.
-            for(int i=0;i<5;i++)
-            {
-                double x=6.4+i*4.8;
-                double Level(double t)=>.5+.31*Sin(Tau*(5*t-i*.17))+.18*Sin(Tau*(9*t+.22*i));
-                double a=Level(p),top=21-15*a;
-                double cap=Max(4,Min(top,21-15*Level(p-.038))-3.5);
-                d.DrawLine(PenFor(JadeInk,2.9),new(x,top),new(x,24.2));
-                d.DrawLine(PenFor(JadeInk,1.7),new(x-.55,cap),new(x+.55,cap));
-            }
+            PulseLine(d,Brushes.White,2.32,1,0,false,.96);
             return;
         }
         // Move the two peaks in sequence, keeping the tile lighting steady.
@@ -51,28 +36,6 @@ internal sealed partial class Skin
         Span<Point> points=stackalloc Point[]{new(4.6,16),new(10,16),new(13,9.5-4.45*beat),
             new(18.4,22.5+4.3*echo),new(21.5,16),new(27.4,16)};
         for(int i=1;i<points.Length;i++)d.DrawLine(PenFor(Brushes.White,2.55),points[i-1],points[i]);
-    }
-
-    private void Stamp(DrawingContext d,double u)
-    {
-        // A short downward press seats the red seal. A narrow brush follows
-        // the dry underprint from left to right and lifts off at the end.
-        double press=Beat(Cycle(u+.17));
-        d.PushTransform(new ScaleTransform(.955+.045*press,.955-.057*press,16,29));
-        d.DrawRoundedRectangle(InkMark,null,new Rect(0,0,32,32),4.4,4.4);
-        d.PushOpacity(.52);
-        d.DrawRoundedRectangle(null,PenFor(Brushes.White,1.05),new Rect(2.65,2.65,26.7,26.7),2.2,2.2);d.Pop();
-        PulseLine(d,Frost,2.06,.965,0,false,.96);
-        double ink=5*RevealMotion.Smooth(.19,.80,u);
-        d.PushOpacity(1-RevealMotion.Smooth(.85,1,u));
-        for(int i=0;i<5&&i<ink;i++)
-        {
-            var start=Stylus[i];
-            var tip=start+(Stylus[i+1]-start)*Min(1,ink-i);
-            d.DrawLine(PenFor(Brushes.White,i==2?2.94:2.08),start,tip);
-            if(i+1>ink)d.DrawEllipse(Brushes.White,null,tip,1.8,1.8);
-        }
-        d.Pop();d.Pop();
     }
 
     private void Scope(DrawingContext d,double u)

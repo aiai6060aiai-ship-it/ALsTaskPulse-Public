@@ -22,12 +22,10 @@ internal sealed partial class Skin
             case SkinKind.Lion:Emblem.Lion(d,still,p);break;
             case SkinKind.Wizard:Emblem.Wizard(d,still,p);break;
             case SkinKind.Ghost:Emblem.Ghost(d,still,p);break;
-            case SkinKind.RoyalSeal:Emblem.Seal(d,still,p);break;
             case SkinKind.Cinema:Emblem.Projector(d,still,p);break;
             case SkinKind.Express:Emblem.Train(d,still,p);break;
             case SkinKind.Calico:Emblem.Kitten(d,still,p);break;
             case SkinKind.Honey:Emblem.Bee(d,still,p);break;
-            case SkinKind.Polar:Emblem.Postman(d,still,p);break;
             default:d.DrawImage(still,new Rect(0,0,224,224));break;
         }
         d.Pop();

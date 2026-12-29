@@ -175,19 +175,7 @@ internal static partial class Program
                         s.DrawGlyph(dc,GlyphRole.Logo,new(36,36),0,frame*.04,true);dc.Pop();
                         Text(s.Kind.Name(),105,y+30,s.Text,14.5);
                         dc.PushTransform(new TranslateTransform(334,y+7));
-                        if(s.Kind==SkinKind.Ink)
-                        {
-                            Text("01",23,23,s.Blue,23);
-                            dc.PushTransform(new TranslateTransform(10,38));
-                            s.DrawGlyph(dc,GlyphRole.Underline,new(25,4),0,frame*.04,true);
-                            dc.Pop();
-                        }
-                        else if(s.Kind==SkinKind.Jade)
-                        {
-                            dc.PushTransform(new ScaleTransform(1.8,1.8));dc.PushTransform(new TranslateTransform(1.8,2.5));
-                            s.DrawGlyph(dc,GlyphRole.Running,new(22,20),0,frame*.04,true);dc.Pop();dc.Pop();
-                        }
-                        else s.DrawGlyph(dc,GlyphRole.Running,new(46,46),0,frame*.04,true);
+                        s.DrawGlyph(dc,GlyphRole.Running,new(46,46),0,frame*.04,true);
                         dc.Pop();
                         for(int j=0;j<4;j++)
                         {

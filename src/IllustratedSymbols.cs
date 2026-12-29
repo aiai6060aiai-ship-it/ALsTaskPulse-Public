@@ -218,32 +218,6 @@ internal sealed partial class TaskArt
                     Alert(C("AC3016"),16,16,13);
                 }
                 break;
-            case SkinKind.Polar:
-                if(reply)
-                {
-                    Path("M3,13 L16,4 29,13 V27 H3Z",Blue,Navy);
-                    Part(1,()=>
-                    {
-                        Box(7,3,18,20,1,White,Navy,1.7);
-                        Path("M10,10 L16,5 V8 C20,8 22,10 22,14 Q20,11 16,12 V15Z",Red);
-                    });
-                    Path("M3,13 L16,21 29,13 V26 Q29,28 27,28 H5 Q3,28 3,26Z",C("BEE5FF"),Navy,2);
-                    Line("M5,26 L12,19 M27,26 L20,19",Navy,1.65);
-                    Line("M13,26 L15,23 M17,26 L19,23",Red,2.2);
-                }
-                else if(lockup)
-                {
-                    Shackle(Blue,Navy);Box(4,12,24,17,2.6,White,Navy,2);
-                    for(int i=0;i<6;i++)dc.DrawLine(Stroke(i%2==0?Red:Blue,2.2),new(6+i*3.5,16),new(8+i*3.5,13.5));
-                    Keyhole(Navy,16,22,2.5);
-                }
-                else
-                {
-                    Tilt(-8);Box(2,5,26,19,2,C("DAF2FF"),Navy,2);
-                    Line("M4,7 L15,16 26,7 M4,22 L11,14",Blue,2);dc.Pop();
-                    Part(1,()=>{Circle(22,21,8.9,Red,Navy,2);Cross(White,22,21,3.5,2.4);});
-                }
-                break;
             default: throw new ArgumentOutOfRangeException(nameof(kind));
         }
     }

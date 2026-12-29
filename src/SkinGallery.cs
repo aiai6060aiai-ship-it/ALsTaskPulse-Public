@@ -159,7 +159,7 @@ internal sealed class SkinGallery:GalleryWindow<SkinKind>
         {
             var skin=new Skin(kind);
             var icon=skin.Box(skin.Mark(compact?34:39),skin.Swatch,12);icon.Width=52;icon.Height=compact?39:44;
-            if(skin.Journey?.Paint.Dark==false||kind is SkinKind.Express or SkinKind.Polar or SkinKind.Silver or SkinKind.Cloud or SkinKind.Ink)
+            if(skin.Journey?.Paint.Dark==false||kind is SkinKind.Express or SkinKind.Silver or SkinKind.Cloud)
             {icon.BorderBrush=BorderColor;icon.BorderThickness=new(1);}
             var name=ui.Label(kind.Name(),13,ui.Text,true);name.HorizontalAlignment=HorizontalAlignment.Center;
             var label=new Viewbox{Child=name,Height=18,StretchDirection=StretchDirection.DownOnly};

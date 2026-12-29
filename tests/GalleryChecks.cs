@@ -53,28 +53,31 @@ internal static partial class Program
         corrupt.Validate();
         Check(corrupt.DeletedSkins?.Count==SkinCatalog.All.Length-1&&!corrupt.DeletedSkins.Contains(corrupt.Palette),"invalid and all-deleted preference recovery");
         corrupt.DeletedSkins=[SkinKind.Express,Settings.DefaultPalette];corrupt.Validate();
-        Check(corrupt.Palette==SkinKind.Jade,"missing active theme falls back to an available ID");
+        Check(corrupt.Palette==SkinKind.Robot,"missing active theme falls back to an available ID");
         dialogs.Skins();dialogs.Skins();
         var g=FindGallery();
         StepLoop(180);
         int Count()=>Nodes<Button>(g).Count(b=>b.Tag is SkinKind);
-        Check(Count()==113&&!Nodes<ComboBox>(g).Any()&&g.Width<=SystemParameters.WorkArea.Width&&g.Height<=SystemParameters.WorkArea.Height,
-            "standalone gallery fits the desktop and shows all 113 tiles without dropdowns");
-        Check(BannerArt.Catalog.Count==44&&SkinCatalog.All.Select(k=>k.Name()).Distinct().Count()==113,
-            "44 journey designs, 44 banners and the original 25 have distinct labels");
-        var last=NamedButton(g,"萌芽星球");
+        Check(Count()==100&&Nodes<TextBlock>(g).Any(t=>t.Text=="全部 100")&&
+            !Nodes<ComboBox>(g).Any()&&g.Width<=SystemParameters.WorkArea.Width&&g.Height<=SystemParameters.WorkArea.Height,
+            "standalone gallery shows exactly 100 tiles and the matching total");
+        Check(BannerArt.Catalog.Count==37&&SkinCatalog.All.Select(k=>k.Name()).Distinct().Count()==100,
+            "42 journeys, 37 banners and 21 other designs have distinct labels");
+            InvokeButton(g,"简约");Check(Count()==3,"all three minimal skins");
+            InvokeButton(g,"全部");StepLoop(70);g.UpdateLayout();
+        var last=NamedButton(g,"流光沙漏");
         var scroll=Nodes<ScrollViewer>(g).Single(x=>x.Content is UniformGrid);
         Check(scroll.ScrollableHeight>0,"oversized catalog scrolls independently");
         scroll.ScrollToBottom();StepLoop(70);g.UpdateLayout();
         Check(last.TranslatePoint(new(0,0),scroll).Y>=0&&
             last.TranslatePoint(new(0,last.ActualHeight),scroll).Y<=scroll.ActualHeight+.1,
             "last space skin is fully visible at the bottom");
-        InvokeButton(g,"萌芽星球");
+        InvokeButton(g,"流光沙漏");
         SaveImageClone(g,"gallery-new-end.png");
         InvokeButton(g,"小丑");SaveImageClone(g,"gallery-clowns.png");
         InvokeButton(g,"全部");StepLoop(85);g.UpdateLayout();
         scroll=Nodes<ScrollViewer>(g).Single(x=>x.Content is UniformGrid);
-        last=NamedButton(g,"萌芽星球");
+        last=NamedButton(g,"流光沙漏");
         Check(scroll.VerticalOffset>0&&last.TranslatePoint(new(0,last.ActualHeight),scroll).Y<=scroll.ActualHeight+.1,
             "returning from another tab scrolls to the selected item");
         scroll.ScrollToTop();StepLoop(70);g.UpdateLayout();
@@ -93,7 +96,7 @@ internal static partial class Program
             Check(panel.Palette==kind&&badge.Palette==kind&&panel.Outline.Width==300&&badge.Outline.Width==BadgeWidth(badge)&&
                 panel.TranslatePoint(panel.Outline.BottomRight,sample).X<badge.TranslatePoint(badge.Outline.TopLeft,sample).X&&
                 badge.TranslatePoint(badge.Outline.BottomRight,sample).X<=sample.RenderSize.Width&&
-                panel.Outline.Height==(kind.IsGilded()||kind is SkinKind.Ghost or SkinKind.RoyalSeal?420:395)&&
+                panel.Outline.Height==(kind.IsGilded()||kind is SkinKind.Ghost?420:395)&&
                 Nodes<Views.LiveRow>(sample).Count()==3&&Nodes<Views.CompletedRow>(sample).Count()==1&&
                 panel.Icons==badge.Icons&&panel.Icons.Playing==Motion.Enabled,"live panel, badge and shared clock: "+kind);
             if(kind==SkinKind.CrownWax)SaveImageClone(g,"gallery-crown.png");
@@ -102,7 +105,7 @@ internal static partial class Program
             bitmap.Render(sample);
             if(kind.IsHeart())
                 hearts.Children.Add(new Image{Source=bitmap,Width=396,Height=450});
-            if(kind!=SkinKind.RoyalSeal&&!kind.IsGilded())
+            if(!kind.IsGilded())
             {
                 // Sample one physical pixel inside each vertical edge, away
                 // from the rounded corners, text, decorations and shadow.
@@ -125,7 +128,6 @@ internal static partial class Program
             if(kind==SkinKind.Calico)SaveImageClone(g,"gallery.png");
             if(kind==SkinKind.LoveLetter)SaveImageClone(g,"gallery-hearts.png");
             if(kind==SkinKind.WingedAce)SaveImageClone(g,"gallery-winged-ace.png");
-            if(kind==SkinKind.RoyalSeal)SaveImageClone(g,"gallery-royal.png");
         }
         SaveImage(new Border{Child=hearts,Background=Skin.ColorOf("#E7ECF4")},"heart-panels.png");
         InvokeButton(g,"漫游");
@@ -133,17 +135,17 @@ internal static partial class Program
             "all six travel sets are available");
         InvokeButton(g,"松林列车");SaveImageClone(g,"gallery-roam.png");
         InvokeButton(g,"太空");
-        Check(Count()==20&&NamedButton(g,"太空漫步").IsVisible&&NamedButton(g,"萌芽星球").IsVisible,
-            "all five space sets are available");
-        InvokeButton(g,"锦鲤逐星");SaveImageClone(g,"gallery-space.png");
+        Check(Count()==18&&NamedButton(g,"太空漫步").IsVisible&&NamedButton(g,"流光沙漏").IsVisible,
+            "all 18 space skins are available");
+        InvokeButton(g,"星际邮差");SaveImageClone(g,"gallery-space.png");
         InvokeButton(g,"插画");
-        Check(Count()==14&&new[]{"飞翼心跳","心动火箭","怦然来信","黑桃飞翼"}.All(n=>NamedButton(g,n).IsVisible),
+        Check(Count()==13&&new[]{"飞翼心跳","心动火箭","怦然来信","黑桃飞翼"}.All(n=>NamedButton(g,n).IsVisible),
             "the hearts and winged ace are available together under Illustration");
         InvokeButton(g,"全部");
         SymbolChecks(g);
-        InvokeButton(g,"小丑");Check(Count()==8&&NamedButton(g,"夜猫弄臣").IsVisible,"both clown collections");
-        InvokeButton(g,"中世纪");Check(Count()==42&&NamedButton(g,"赤狮王印").IsVisible,"all medieval entries including RoyalSeal");
-        InvokeButton(g,"赤狮王印");
+        InvokeButton(g,"小丑");Check(Count()==8&&NamedButton(g,"糖果小丑").IsVisible&&NamedButton(g,"夜猫弄臣").IsVisible,"both clown collections");
+        InvokeButton(g,"中世纪");Check(Count()==34&&NamedButton(g,"赤银剑盟").IsVisible,"all 34 medieval skins including SwordPact");
+        InvokeButton(g,"赤银剑盟");
         SaveImageClone(g,"gallery-medieval.png");
         InvokeButton(g,"赤羽骑士");InvokeButton(g,"删除皮肤");InvokeButton(g,"已删除");
         Check(Count()==1&&NamedButton(g,"赤羽骑士").IsVisible,"deleted tile available for restoration");
@@ -184,7 +186,7 @@ internal static partial class Program
         InvokeButton(g,"云瓷白");InvokeButton(g,"确定");InvokeButton(settings,"保存设置");
         Check(applied==2&&opt.Palette==SkinKind.Cloud&&opt.DeletedSkins==null,"restoring and saving returns to original ID");
         dialogs.Skins();g=FindGallery();
-        foreach(var extra in SkinCatalog.All.Where(k=>k>SkinKind.RoyalSeal))
+        foreach(var extra in SkinCatalog.All.Where(k=>k>SkinKind.Lion))
         {
             InvokeButton(g,extra.Name());
             InvokeButton(g,"删除皮肤");
@@ -193,14 +195,14 @@ internal static partial class Program
         for(int i=Count();i>1;i--)InvokeButton(g,"删除皮肤");
         Check(Count()==1&&!NamedButton(g,"删除皮肤").IsEnabled,"cannot delete final available skin");
         InvokeButton(g,"应用更改");
-        Check(opt.Palette==SkinKind.RoyalSeal&&opt.DeletedSkins!.Count==SkinCatalog.All.Length-1&&applied==3,"deleting active skin selects visible replacement");
+        Check(opt.Palette==SkinKind.Lion&&opt.DeletedSkins!.Count==SkinCatalog.All.Length-1&&applied==3,"deleting active skin selects visible replacement");
         store.Save("settings.json",opt);store.Flush();
         read=new Store(store.DirectoryPath).Load<Settings>("settings.json");read.Validate();
-        Check(read.Palette==SkinKind.RoyalSeal&&read.Palette.Name()=="赤狮王印","persist and reload the royal seal without reusing the lion ID");
+        Check(read.Palette==SkinKind.Lion&&read.Palette.Name()=="金狮战旗","persist and reload the last remaining medieval skin");
         dialogs.Settings();settings=ParkSettings(app);StepLoop(240);
-        Check(Nodes<DockSurface>(settings).Single().Palette==SkinKind.RoyalSeal&&NamedButton(settings,"管理皮肤").IsEnabled,
-            "settings reopens with the royal seal and can reach the gallery");
-        SaveImageClone(settings,"settings-royal.png");
+        Check(Nodes<DockSurface>(settings).Single().Palette==SkinKind.Lion&&NamedButton(settings,"管理皮肤").IsEnabled,
+            "settings reopens with the lion and can reach the gallery");
+        SaveImageClone(settings,"settings-lion.png");
         InvokeButton(settings,"取消");
         PurgeChecks(app);
         BannerChecks();
@@ -218,7 +220,7 @@ internal static partial class Program
         }
         var model=Model();var options=model.Options;
         options.Palette=SkinKind.Express;
-        options.DeletedSkins=[SkinKind.RoyalSeal,SkinKind.Ink];
+        options.DeletedSkins=[SkinKind.Lion,SkinKind.Silver];
         options.DeletedMotions=[MotionPreset.Jelly];
         var original=JsonSerializer.Serialize(options);
         var journal=JsonSerializer.Serialize(model.Log);
@@ -238,18 +240,18 @@ internal static partial class Program
         }
         Check(!NamedButton(g,"永久删除").IsVisible&&!original.Contains("PermanentlyDeletedSkins"),
             "no permanent action on available skins, no extra field in old settings");
-        Press("黑曜青");Press("删除皮肤");Press("已删除");
-        Check(Has(SkinKind.Jade)&&Has(SkinKind.Ink)&&Has(SkinKind.RoyalSeal),"show the three reported skins including a new unsaved deletion");
-        Press("黑曜青");Press("永久删除");
+        Press("炭黑时计");Press("删除皮肤");Press("已删除");
+        Check(Has(SkinKind.Carbon)&&Has(SkinKind.Silver)&&Has(SkinKind.Lion),"show the three skins including a new unsaved deletion");
+        Press("炭黑时计");Press("永久删除");
         Check(Nodes<TextBlock>(g).Any(t=>t.Text.Contains("立即生效")),"warn that confirmation takes effect immediately");
         SaveImageClone(g,"purge-immediate.png");
         Press("保留皮肤");
-        Check(JsonSerializer.Serialize(Reload())==original&&Has(SkinKind.Jade),"keeping the skin leaves saved preferences untouched");
+        Check(JsonSerializer.Serialize(Reload())==original&&Has(SkinKind.Carbon),"keeping the skin leaves saved preferences untouched");
         Press("全部");Press("晴空助手");Press("删除皮肤");Press("黑猫学徒");Press("已删除");
-        Purge("黑曜青");
+        Purge("炭黑时计");
         var read=Reload();
-        Check(!Has(SkinKind.Jade)&&Has(SkinKind.Robot)&&read.Palette==SkinKind.Express&&
-            read.PermanentlyDeletedSkins!.SetEquals([SkinKind.Jade])&&read.DeletedSkins!.SetEquals([SkinKind.Ink,SkinKind.RoyalSeal]),
+        Check(!Has(SkinKind.Carbon)&&Has(SkinKind.Robot)&&read.Palette==SkinKind.Express&&
+            read.PermanentlyDeletedSkins!.SetEquals([SkinKind.Carbon])&&read.DeletedSkins!.SetEquals([SkinKind.Silver,SkinKind.Lion]),
             "tray confirmation writes only the named skin before Apply, leaving other edits cancellable");
         Press("关闭");
         Check(saves==0&&restyles==0&&JsonSerializer.Serialize(options)==JsonSerializer.Serialize(read),
@@ -259,12 +261,12 @@ internal static partial class Program
         ChooseSkin(settings,"晴空助手");
         Nodes<Slider>(settings).Single(x=>AutomationProperties.GetName(x)=="动画速率").Value=1.6;
         g=OpenGallery(settings);Press("已删除");
-        Press("赤狮王印");Press("恢复皮肤");Purge("纸墨朱");
+        Press("金狮战旗");Press("恢复皮肤");Purge("雾银刻度");
         read=Reload();
-        Check(saves==0&&read.Palette==SkinKind.Express&&read.Rate==1&&read.DeletedSkins!.SetEquals([SkinKind.RoyalSeal])&&
-            read.PermanentlyDeletedSkins!.SetEquals([SkinKind.Jade,SkinKind.Ink]),"nested confirmation excludes a pending restore, rate and palette");
+        Check(saves==0&&read.Palette==SkinKind.Express&&read.Rate==1&&read.DeletedSkins!.SetEquals([SkinKind.Lion])&&
+            read.PermanentlyDeletedSkins!.SetEquals([SkinKind.Carbon,SkinKind.Silver]),"nested confirmation excludes a pending restore, rate and palette");
         Press("取消");g=OpenGallery(settings);Press("已删除");
-        Check(!Has(SkinKind.Ink)&&Has(SkinKind.RoyalSeal)&&Nodes<SkinField>(settings).Single().Value.Selected==SkinKind.Robot,
+        Check(!Has(SkinKind.Silver)&&Has(SkinKind.Lion)&&Nodes<SkinField>(settings).Single().Value.Selected==SkinKind.Robot,
             "cancelling the child drops the restore but the parent remembers the purge and its own preview");
         Press("确定");InvokeButton(settings,"取消");
         Check(saves==0&&JsonSerializer.Serialize(options)==JsonSerializer.Serialize(read),"outer cancellation cannot resurrect the confirmed skin");
@@ -273,11 +275,11 @@ internal static partial class Program
         var path=Path.Combine(store.DirectoryPath,"settings.json");
         using(File.Open(path,FileMode.Open,FileAccess.Read,FileShare.Read))
         {
-            Purge("赤狮王印");
-            Check(Has(SkinKind.RoyalSeal)&&NamedButton(g,"确认永久删除").IsEnabled&&
+            Purge("金狮战旗");
+            Check(Has(SkinKind.Lion)&&NamedButton(g,"确认永久删除").IsEnabled&&
                 Nodes<TextBlock>(g).Any(t=>t.IsVisible&&t.Text.Contains("保存失败"))&&
                 JsonSerializer.Serialize(options)==JsonSerializer.Serialize(read)&&JsonSerializer.Serialize(Reload())==JsonSerializer.Serialize(read)&&
-                Nodes<SkinField>(settings).Single().Value.Deleted.Contains(SkinKind.RoyalSeal),
+                Nodes<SkinField>(settings).Single().Value.Deleted.Contains(SkinKind.Lion),
                 "a locked file keeps the tile, saved data and parent intact and offers retry");
             SaveImageClone(g,"purge-retry.png");
         }
@@ -287,7 +289,7 @@ internal static partial class Program
         SaveImageClone(g,"purge-empty.png");
         Press("关闭");InvokeButton(settings,"保存设置");
         read=Reload();
-        Check(saves==1&&restyles==0&&read.DeletedSkins==null&&read.PermanentlyDeletedSkins!.SetEquals([SkinKind.Jade,SkinKind.Ink,SkinKind.RoyalSeal])&&
+        Check(saves==1&&restyles==0&&read.DeletedSkins==null&&read.PermanentlyDeletedSkins!.SetEquals([SkinKind.Carbon,SkinKind.Silver,SkinKind.Lion])&&
             read.DeletedMotions!.SetEquals([MotionPreset.Jelly])&&JsonSerializer.Serialize(model.Log)==journal,
             "saving the parent after closing its child preserves all three purges, motion and task records");
         var restarted=new Dialogs(new Tracker(read,new Journal()),new()){TrySaveSettings=store.TrySaveSettings};
@@ -295,13 +297,13 @@ internal static partial class Program
         foreach(string name in new[]{"全部","简约","中世纪","已删除"})
         {
             Press(name);
-            Check(!Has(SkinKind.Jade)&&!Has(SkinKind.Ink)&&!Has(SkinKind.RoyalSeal),"permanent deletions survive restart in "+name);
+            Check(!Has(SkinKind.Carbon)&&!Has(SkinKind.Silver)&&!Has(SkinKind.Lion),"permanent deletions survive restart in "+name);
         }
         Press("取消");
 
-        var stale=new SkinSelection(SkinKind.Ink,[SkinKind.Jade,SkinKind.RoyalSeal],null);
+        var stale=new SkinSelection(SkinKind.Silver,[SkinKind.Carbon,SkinKind.Lion],null);
         stale.Commit(read);
-        Check(read.PermanentlyDeletedSkins!.SetEquals([SkinKind.Jade,SkinKind.Ink,SkinKind.RoyalSeal])&&
+        Check(read.PermanentlyDeletedSkins!.SetEquals([SkinKind.Carbon,SkinKind.Silver,SkinKind.Lion])&&
             read.DeletedSkins==null&&!read.PermanentlyDeletedSkins.Contains(read.Palette),
             "even a stale draft cannot reactivate a permanent deletion or put it back in trash");
 
@@ -316,10 +318,10 @@ internal static partial class Program
         Press("晴空助手");Press("删除皮肤");Press("赤羽骑士");Press("删除皮肤");Press("已删除");
         Purge("晴空助手");Purge("赤羽骑士");Press("取消");
         read=Reload();
-        Check(read.DeletedSkins==null&&read.PermanentlyDeletedSkins!.SetEquals([SkinKind.Jade,SkinKind.Ink,SkinKind.RoyalSeal,
+        Check(read.DeletedSkins==null&&read.PermanentlyDeletedSkins!.SetEquals([SkinKind.Carbon,SkinKind.Silver,SkinKind.Lion,
             SkinKind.Express,SkinKind.Robot,SkinKind.Knight]),"successive purges survive tray cancellation without a later Apply");
         var draft=new SkinSelection(options);
-        draft.Purge(replacement);draft.Select(SkinKind.Knight);draft.Delete(SkinKind.Knight,SkinKind.Jade);
+        draft.Purge(replacement);draft.Select(SkinKind.Knight);draft.Delete(SkinKind.Knight,SkinKind.Carbon);
         Check(draft.Selected==replacement&&draft.Deleted.Count==0&&draft.Count==SkinCatalog.All.Length-6,
             "available IDs cannot be purged, purged IDs cannot be selected or soft-deleted");
         draft.Delete(replacement,SkinKind.Knight);

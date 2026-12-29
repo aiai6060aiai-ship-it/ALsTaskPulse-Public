@@ -71,20 +71,5 @@ internal sealed partial class Skin
             d.DrawEllipse(FlameCore,null,new(193,101),9.2,14+height*.2);d.Pop();
             Layer(d,art,Holder);
         }
-
-        private static readonly Geometry Wax=Art("M0,0 H224 V224 H99 L76,186 47,167 29,144 0,136Z");
-        private static readonly Geometry RibbonEnd=Art("M0,143 L44,137 103,180 90,224 H0Z");
-        internal static void Seal(DrawingContext d,ImageSource art,double p)
-        {
-            double u=Cycle(2*p);
-            double press=Peak(u,.24,.085),lift=Peak(u,.134,.127);
-            double bounce=Peak(u,.33,.067);
-            d.PushTransform(new TranslateTransform(0,5*press-6*lift-2*bounce));
-            d.PushTransform(new ScaleTransform(1+.046*lift+.029*press,1+.046*lift-.055*press,113,118));
-            d.PushTransform(new RotateTransform(8*Osc(4*p)+13*Peak(u,.30,.16),65,159));
-            Layer(d,art,RibbonEnd);d.Pop();
-            Layer(d,art,Wax);
-            d.Pop();d.Pop();
-        }
     }
 }

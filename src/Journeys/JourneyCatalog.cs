@@ -52,8 +52,6 @@ internal static class JourneyCatalog
         [SkinKind.Observatory]=new(new StarportArt(3),0.969,0.960),
         [SkinKind.StarPost]=new(new StarlightArt(0),0.977,0.989),
         [SkinKind.LightGlass]=new(new StarlightArt(1),0.992,0.983),
-        [SkinKind.StellarKoi]=new(new StarlightArt(2),0.922,0.933),
-        [SkinKind.SproutPlanet]=new(new StarlightArt(3),0.891,0.893),
     };
     internal static JourneyArt Get(SkinKind kind)=>Entries[kind].Art;
     internal static double Coverage(SkinKind kind,bool moving)=>moving?Entries[kind].Loop:Entries[kind].Rest;

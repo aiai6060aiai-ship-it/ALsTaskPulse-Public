@@ -114,30 +114,5 @@ internal sealed partial class Skin
             d.DrawLine(WingShine,new(63,80),new(73,74));d.Pop();d.Pop();
             d.Pop();d.Pop();
         }
-
-        private static readonly Geometry Post=Art("M0,0 H224 V224 H42 V150 L61,131 88,133 65,101 58,94 H0Z");
-        private static readonly Brush Scarf=Fade("#FF4238","#EA001C",94);
-        private static readonly Pen Wool=Stroke(ColorOf("#041937"),9.2);
-        internal static void Postman(DrawingContext d,ImageSource art,double p)
-        {
-            double step=8*p;
-            double glide=step+.18*Osc(2*p);
-            d.PushTransform(new TranslateTransform(2*Osc(4*p),-4*(1-Cos(Tau*step))));
-            d.PushTransform(new RotateTransform(4.3*Osc(4*p),136,194));
-            Layer(d,art,Post);
-            // Two tails of the scarf catch the slipstream in opposite phases.
-            double a=10*Osc(glide),b=15*Osc(glide-.31)+6*Osc(3*p);
-            var cloth=new StreamGeometry();
-            using(var g=cloth.Open())
-            {
-                g.BeginFigure(new(91,133),true,true);
-                g.BezierTo(new(56,85),new(54,114+a),new(12,105+b),true,true);
-                g.QuadraticBezierTo(new(4,107+b),new(15,125+b),true,true);
-                g.QuadraticBezierTo(new(-1,137+b),new(17,144+b),true,true);
-                g.BezierTo(new(51,161+a),new(54,119),new(84,140),true,true);
-            }
-            d.DrawGeometry(Scarf,Wool,cloth);
-            d.Pop();d.Pop();
-        }
     }
 }

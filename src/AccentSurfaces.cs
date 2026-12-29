@@ -40,7 +40,6 @@ internal sealed partial class Skin
     private (SolidColorBrush ink,SolidColorBrush shade) RequestColors()=>Layout switch
     {
         SkinKind.Cloud=>(ColorOf("#354FC1"),ColorOf("#EAF0FF")),
-        SkinKind.Ink=>(Blue,ColorOf("#FAEDE2")),
         SkinKind.Silver=>(ColorOf("#AC330B"),ColorOf("#F3EDE9")),
         SkinKind.Robot=>(Blue,ColorOf("#E7F5FF")),
         SkinKind.Orbit=>(ColorOf("#5030AB"),ColorOf("#F0EBFF")),
@@ -52,14 +51,12 @@ internal sealed partial class Skin
         SkinKind.Express=>(ColorOf("#B40728"),ColorOf("#FFEBEE")),
         SkinKind.Calico=>(ColorOf("#9B2353"),ColorOf("#FFEAF3")),
         SkinKind.Honey=>(Blue,ColorOf("#FFF3CE")),
-        SkinKind.Polar=>(Blue,ColorOf("#E7F3FF")),
         SkinKind.Knight when banner!=null=>(Blue,Tint),
         SkinKind.Knight=>(ColorOf("#A01F21"),ColorOf("#FFF4DE")),
         SkinKind.Jester=>(Blue,ColorOf("#462864")),
         SkinKind.Lion=>(Blue,ColorOf("#FFF2D4")),
         SkinKind.Wizard=>(ColorOf("#E0C8FF"),ColorOf("#312855")),
         SkinKind.Ghost=>(Blue,ColorOf("#213953")),
-        SkinKind.RoyalSeal=>(Blue,ColorOf("#F5E3C6")),
         _=>(Blue,Tint)
     };
     // Keep the rail visible behind the icon, on the same axis as running rows.

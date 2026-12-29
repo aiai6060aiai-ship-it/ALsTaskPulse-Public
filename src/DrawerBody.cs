@@ -26,7 +26,7 @@ internal sealed class FoldCaption:Grid
             Children.Add(line);
             return line;
         }
-        double size=skin.Kind==SkinKind.RoyalSeal?14:skin.NewSkin?12.5:12;
+        double size=skin.NewSkin?12.5:12;
         Label=skin.Label("",size,skin.FoldText,true);
         more=Add(Label,moreOffset);
         less=Add(skin.Label("收起列表",size,skin.FoldText,true),lessOffset);
@@ -174,8 +174,6 @@ internal sealed class DrawerBody:Canvas
             section.Place(top,bottom,moving,i==1&&shiftingLive||i==5&&shiftingDone);
             if(palette==SkinKind.Carbon&&i==4&&DisplayHeight>top+1)
                 dc!.DrawRoundedRectangle(CarbonPanel,null,new Rect(0,top,Width,DisplayHeight-top+2),12,12);
-            if(palette==SkinKind.RoyalSeal&&i is 0 or 4&&bottom-top>24)
-                dc!.DrawLine(Skin.Royal.Rule,new(9,bottom+1),new(Width-9,bottom+1));
             if(style.Story&&i==4&&DisplayHeight>top+.01)
                 style.StoryFooter(dc!,top,DisplayHeight,Width,top>1);
             if(palette==SkinKind.Vinyl&&i==4&&DisplayHeight>top+.01)

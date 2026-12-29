@@ -88,7 +88,7 @@ internal static partial class Program
                     dock.Advance(.032);
                     dock.Present(work,1,opt,true,true);
                     for(int j=0;j<90&&dock.Moving;j++)dock.Advance(1d/60);
-                    ok&=!dock.Moving&&dock.Outline.Size==new Size(300,palette.IsGilded()||palette is SkinKind.Ghost or SkinKind.RoyalSeal?420:395)&&Coverage(RenderDock(dock),width/2)>380;
+                    ok&=!dock.Moving&&dock.Outline.Size==new Size(300,palette.IsGilded()||palette is SkinKind.Ghost?420:395)&&Coverage(RenderDock(dock),width/2)>380;
                     dock.Present(work,1,opt,false,false);
                     ok&=!dock.Moving&&dock.Outline.Width==BadgeWidth(dock)&&Coverage(RenderDock(dock),width/2)==0;
                     if(!ok)Console.WriteLine($"mode={mode}, palette={palette}, left={left}, alpha spans={near}/{far}, outline={dock.Outline}");

@@ -5,21 +5,21 @@ internal static class SkinCatalog
 {
     internal static readonly SkinKind[] All=SkinSelection.All;
     internal static bool IsHeart(this SkinKind kind)=>kind is SkinKind.WingedHeart or SkinKind.HeartRocket or SkinKind.LoveLetter;
-    internal static bool IsBanner(this SkinKind kind)=>kind is >=SkinKind.CrownWax and <=SkinKind.GemMole;
-    internal static bool IsJourney(this SkinKind kind)=>kind is >=SkinKind.CitrusBus and <=SkinKind.SproutPlanet;
-    internal static bool IsGilded(this SkinKind kind)=>kind is >=SkinKind.GoldGriffin and <=SkinKind.SunSanctum;
+    internal static bool IsBanner(this SkinKind kind)=>kind is >=SkinKind.CrownWax and <=SkinKind.GemMole && BannerArt.Catalog.ContainsKey(kind);
+    internal static bool IsJourney(this SkinKind kind)=>kind is >=SkinKind.CitrusBus and <=SkinKind.LightGlass;
+    internal static bool IsGilded(this SkinKind kind)=>kind==SkinKind.SwordPact;
     internal static SkinKind LayoutKind(this SkinKind kind)=>
         kind.IsHeart()||kind==SkinKind.WingedAce?SkinKind.Mango:kind.IsBanner()?SkinKind.Knight:
         kind.IsJourney()?SkinKind.Express:kind;
     internal static string Name(this SkinKind kind)=>kind switch
     {
-        SkinKind.Cloud=>"云瓷白",SkinKind.Jade=>"黑曜青",SkinKind.Ink=>"纸墨朱",
+        SkinKind.Cloud=>"云瓷白",
         SkinKind.Robot=>"晴空助手",SkinKind.Orbit=>"星环漫游",SkinKind.Silver=>"雾银刻度",
         SkinKind.Carbon=>"炭黑时计",SkinKind.Mango=>"芒果速递",SkinKind.Sand=>"薄荷流沙",
         SkinKind.Vinyl=>"绯色唱片",SkinKind.Cinema=>"橘光放映",SkinKind.Express=>"樱桃快线",
-        SkinKind.Calico=>"蜜桃猫爪",SkinKind.Honey=>"蜂蜜巡航",SkinKind.Polar=>"极地邮局",
+        SkinKind.Calico=>"蜜桃猫爪",SkinKind.Honey=>"蜂蜜巡航",
         SkinKind.Knight=>"赤羽骑士",SkinKind.Jester=>"宫廷弄臣",SkinKind.Lion=>"金狮战旗",
-        SkinKind.Wizard=>"黑猫学徒",SkinKind.Ghost=>"烛影幽灵",SkinKind.RoyalSeal=>"赤狮王印",
+        SkinKind.Wizard=>"黑猫学徒",SkinKind.Ghost=>"烛影幽灵",
         SkinKind.WingedHeart=>"飞翼心跳",SkinKind.HeartRocket=>"心动火箭",SkinKind.LoveLetter=>"怦然来信",
         SkinKind.WingedAce=>"黑桃飞翼",
         _ when kind.IsJourney()=>JourneyCatalog.Get(kind).Paint.Name,
@@ -28,12 +28,12 @@ internal static class SkinCatalog
     };
     internal static string Group(this SkinKind kind)=>kind switch
     {
-        SkinKind.Cloud or SkinKind.Jade or SkinKind.Ink or SkinKind.Silver or SkinKind.Carbon=>"简约",
-        SkinKind.Knight or SkinKind.Jester or SkinKind.Lion or SkinKind.Wizard or SkinKind.Ghost or SkinKind.RoyalSeal=>"中世纪",
+        SkinKind.Cloud or SkinKind.Silver or SkinKind.Carbon=>"简约",
+        SkinKind.Knight or SkinKind.Jester or SkinKind.Lion or SkinKind.Wizard or SkinKind.Ghost=>"中世纪",
         >=SkinKind.Ringmaster and <=SkinKind.NightCat=>"小丑",
         _ when kind.IsBanner()=>"中世纪",
         >=SkinKind.CitrusBus and <=SkinKind.BearParachute=>"漫游",
-        >=SkinKind.Spacewalk and <=SkinKind.SproutPlanet=>"太空",
+        >=SkinKind.Spacewalk and <=SkinKind.LightGlass=>"太空",
         _=>"插画"
     };
 }

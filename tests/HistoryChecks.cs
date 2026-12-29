@@ -318,7 +318,7 @@ internal static partial class Program
         {
             var view=new Views(model,new Skin(kind)).CreateDrawer();
             view.Update(false,800);
-            var strip=new Border{Height=kind==SkinKind.RoyalSeal?74:58,ClipToBounds=true,Child=view.Root,Margin=new(5)};
+            var strip=new Border{Height=kind.IsGilded()?74:58,ClipToBounds=true,Child=view.Root,Margin=new(5)};
             sheet.Children.Add(strip);
             strip.Measure(new Size(320,120));strip.Arrange(new Rect(strip.DesiredSize));strip.UpdateLayout();
             var tools=Nodes<Button>(view.Header).ToArray();

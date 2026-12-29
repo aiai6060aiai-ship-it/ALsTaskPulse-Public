@@ -152,7 +152,6 @@ internal sealed partial class Skin
             switch(Kind)
             {
                 case SkinKind.Calico: RectFill(Peony,x,y,w,h);break;
-                case SkinKind.Polar: RectFill(c.Footer,x,y,w,h);break;
                 case SkinKind.Jester:
                 case SkinKind.Ghost: RectFill(c.Paper,x,single?y:b,w,h);break;
                 case SkinKind.Wizard: RectFill(c.Footer,x,single?y:b,w,h);break;
@@ -166,10 +165,6 @@ internal sealed partial class Skin
             switch(Kind)
             {
                 case SkinKind.Honey: Trim(HoneyRim,5,1);break;
-                case SkinKind.Polar when !single:
-                    double split=mixed?badge.Height-CountPitch:badge.Height;
-                    AirMail(dc,x,y+split-6,w,4);
-                    break;
                 case SkinKind.Jester when !single: Strip("Diamonds",x,y+BadgeBand-4,badge.Width*3.8,7);break;
                 case SkinKind.Lion: Trim(Gilt,4,1.7);break;
                 case SkinKind.Ghost when !single:
@@ -222,7 +217,6 @@ internal sealed partial class Skin
                         dc.DrawEllipse(Brushes.White,null,new(a-2,b+5),1,1.9);
                     }
                     break;
-                case SkinKind.Polar: AirMail(dc,x,b+1,w,6.7);break;
                 case SkinKind.Jester:
                     RectFill(Gilt,x,b-2,w,2);Strip("Diamonds",x,b,Views.Width,11);break;
                 case SkinKind.Lion:
@@ -277,25 +271,10 @@ internal sealed partial class Skin
         }
         if(aligned)dc.Pop();
     }
-    private void AirMail(DrawingContext dc,double x,double y,double w,double height)
-    {
-        dc.PushClip(new RectangleGeometry(new(x,y,w,height)));
-        dc.PushTransform(new SkewTransform(-45,0,x,y));
-        int i=0;
-        for(double a=x;a<x+w+height;a+=height*1.88)
-            dc.DrawRectangle(i++%2==0?Ruby:Mail,null,new Rect(a,y,height*1.22,height));
-        dc.Pop();dc.Pop();
-    }
     // The footer follows the measured divider, independently of how many
     // rows have been revealed, scrolled or retired.
     internal void StoryFooter(DrawingContext dc,double top,double bottom,double width,bool divider)
     {
-        if(Kind==SkinKind.RoyalSeal)
-        {
-            if(divider&&top>=DividerHeight)
-                dc.DrawImage(SkinArt("RoyalCrown"),new Rect(0,top-DividerHeight*.5-16.5,width,28));
-            return;
-        }
         var c=story!;
         // The body sits 8 DIP inside the shell. Extend its fill exactly to
         // the inner edge of the line, leaving room for the ghost's arcade.
@@ -305,7 +284,7 @@ internal sealed partial class Skin
         if(h<1)return;
         dc.PushClip(new RectangleGeometry(new Rect(x,y-27,w,h+27),Radius-inset,Radius-inset));
         var panel=new Rect(x,y,w,h);
-        if(Layout is SkinKind.Cinema or SkinKind.Express or SkinKind.Calico or SkinKind.Honey or SkinKind.Polar
+        if(Layout is SkinKind.Cinema or SkinKind.Express or SkinKind.Calico or SkinKind.Honey
             or SkinKind.Jester or SkinKind.Wizard or SkinKind.Ghost)
         {
             dc.DrawRectangle(c.Footer,null,panel);
@@ -327,13 +306,6 @@ internal sealed partial class Skin
                 break;
             case SkinKind.Honey:
                 if(h>52)dc.DrawImage(SkinArt("Comb"),new(width-72,bottom-16,58,24));break;
-            case SkinKind.Polar:
-                if(divider)
-                {
-                    for(int i=0;i<4;i++)dc.DrawEllipse(c.Footer,null,new(x+w*(i+.5)/4,y+8),w/7,15);
-                }
-                if(h>49)dc.DrawImage(SkinArt("Waves"),new(width-60,bottom-16,49,23));
-                break;
             case SkinKind.Knight:
                 if(Gilded&&divider){DrawGildedRule(dc,width,y);break;}
                 if(divider)

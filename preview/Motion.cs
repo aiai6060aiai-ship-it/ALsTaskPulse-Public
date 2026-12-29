@@ -117,7 +117,7 @@ internal static class Catalog
         "清单从托盘升起，前沿融入页底","细流穿过腰间，两侧弧线展平",
         "纸飞机滑出，双翼摊平成页","首项用时沿弧线滑入行尾",
         "三折薄屏展开，折痕随光隐去","气泡轻轻浮起，圆点落进任务行");
-    public static readonly CatalogItems<string> Skins=new("云瓷白","黑曜青","纸墨朱","极光紫");
+    public static readonly CatalogItems<string> Skins=new("浅蓝示例","深绿示例","米白示例","紫色示例");
     public static readonly CatalogItems<string> Numbers=new("01","02","03","04");
     public static readonly CatalogItems<string> Materials=new("轻透瓷面 · 悬浮圆角","深色仪表 · 等宽计时","纸张肌理 · 朱印序号","暮色渐变 · 透明叠层");
     public static readonly (string title,string project,string time)[] Rows=[

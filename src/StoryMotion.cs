@@ -88,17 +88,6 @@ internal sealed partial class Skin
                 double rise=Cycle(t*.61);
                 d.DrawEllipse(FlameCore,null,new(21+1.5*Math.Sin(t*5),27-(26-level)*rise),1.15,1.15);
                 d.Pop();return true;
-            case SkinKind.Polar:
-                double cycle=Cycle(t/3.95);
-                double page=2*Math.Clamp((.39-Math.Abs(cycle-.50))/.29,0,1);
-                int index=1+(int)page;
-                double mix=page-Math.Floor(page);
-                double turn=4*mix*(1-mix);
-                d.PushTransform(new TranslateTransform(0,-1.8*turn));
-                d.PushTransform(new RotateTransform(3*turn,16,26));
-                d.DrawImage(Sprite(index+(mix>=.5?1:0)),rect);
-                d.Pop();d.Pop();
-                return true;
             default:return false;
         }
     }

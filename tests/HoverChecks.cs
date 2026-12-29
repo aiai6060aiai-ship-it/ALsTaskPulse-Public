@@ -26,7 +26,7 @@ internal static partial class Program
         foreach(var kind in Enum.GetValues<SkinKind>())
         {
             var tag=kind.ToString().ToLowerInvariant();
-            bool left=kind is SkinKind.Jade or SkinKind.Orbit or SkinKind.Carbon or SkinKind.Sand;
+            bool left=kind is SkinKind.Orbit or SkinKind.Carbon or SkinKind.Sand;
             opt.Palette=kind;opt.Left=left;
             var skin=Skin.From(opt);var ui=new Views(data,skin);
             skin.Icons.Configure(true,opt);
@@ -92,7 +92,7 @@ internal static partial class Program
                 var visual=new DrawingVisual();
                 using(var dc=visual.RenderOpen())
                 {
-                    var bg=Skin.ColorOf(skin.Dark?"#334252":kind==SkinKind.Ink?"#E3DFDD":"#D6E3F4");
+                    var bg=Skin.ColorOf(skin.Dark?"#334252":"#D6E3F4");
                     dc.DrawRectangle(bg,null,new Rect(0,0,bounds.Width/scale,bounds.Height/scale));
                     void Add(FrameworkElement content)
                     {

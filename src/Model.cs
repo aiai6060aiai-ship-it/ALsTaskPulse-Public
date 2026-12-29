@@ -12,17 +12,17 @@ internal enum MotionPreset
     Silk=1, Jelly=3, Ripple=4, Pixel=15, Funnel=16,
     ArcLift=61, GlidePlane=64, PulseBanner=75, QuarterTurn=89
 }
+// Keep the gaps left by retired skins. Settings persist these IDs across upgrades.
 internal enum SkinKind
 {
-    Cloud=1, Jade=2, Ink=3, Robot=4, Orbit=5, Silver=6, Carbon=7,
+    Cloud=1, Robot=4, Orbit=5, Silver=6, Carbon=7,
     Mango=8, Sand=9, Vinyl=10,
-    Cinema=11, Express=12, Calico=13, Honey=14, Polar=15,
-    Knight=16, Jester=17, Lion=18, Wizard=19, Ghost=20, RoyalSeal=21,
+    Cinema=11, Express=12, Calico=13, Honey=14,
+    Knight=16, Jester=17, Lion=18, Wizard=19, Ghost=20,
     WingedHeart=22, HeartRocket=23, LoveLetter=24, WingedAce=25,
     CrownWax=26, SilverSteed=27, EmeraldDrake=28, VioletKnight=29,
     RedCastle=30, GaleGriffin=31, FoxBard=32, RoseQueen=33,
-    GoldGriffin=34, VineManor=35, SwordPact=36, ScribeAcademy=37,
-    FrostWolf=38, SwanCourt=39, SerpentApothecary=40, SunSanctum=41,
+    SwordPact=36,
     SilverPegasus=42, ForgeDwarf=43, RabbitRanger=44, StarMage=45,
     NorthBear=46, FlamePhoenix=47, PotionCat=48, CourtFool=49,
     StarSteed=50, SealLion=51, SealDragon=52, SnowOwl=53,
@@ -40,7 +40,7 @@ internal enum SkinKind
     AzureShuttle=98, GoldenHole=99, CrescentCat=100, AuroraEarth=101,
     SolarFlare=102, GalaxyWhale=103, LimeVisitor=104, RoseComet=105,
     StarTrain=106, NebulaJelly=107, FoxPilot=108, Observatory=109,
-    StarPost=110, LightGlass=111, StellarKoi=112, SproutPlanet=113
+    StarPost=110, LightGlass=111
 }
 internal sealed record Chat(string Id, string Name, string Project, string Turn, Phase Phase, long Start, long End,
     bool? Read = null, string? Question = null, long QuestionTime = 0, long LastReply = 0)

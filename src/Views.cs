@@ -72,8 +72,8 @@ internal sealed class Views(Tracker tracker,Skin skin,Action<Chat>? acknowledge=
             foreach(var item in new[]{liveTitle,doneTitle}){item.Height=29;Gap(item,start,0,9);}
             if(s.Story)
             {
-                liveTitle.RenderTransform=new TranslateTransform(0,s.Kind==SkinKind.RoyalSeal?1:3);
-                doneTitle.RenderTransform=new TranslateTransform(0,s.Kind==SkinKind.RoyalSeal?1:2);
+                liveTitle.RenderTransform=new TranslateTransform(0,3);
+                doneTitle.RenderTransform=new TranslateTransform(0,2);
             }
             FrameworkElement Build(TaskRows.Item item)=>item.Request!=null?ui.Request(item.Request):
                 item.Done?ui.Completed(item.Chat!):ui.Running(item.Chat!);
@@ -81,7 +81,7 @@ internal sealed class Views(Tracker tracker,Skin skin,Action<Chat>? acknowledge=
             foldCaption=new(s);
             var foldFace=s.FoldFace(foldCaption);
             fold=Gap(s.Action(foldFace,()=>ui.Toggle(),"展开或收起运行任务"),
-                s.Layout is SkinKind.Mango or SkinKind.Knight?MangoRail:5,s.Kind==SkinKind.RoyalSeal?2:4,5);
+                s.Layout is SkinKind.Mango or SkinKind.Knight?MangoRail:5,4,5);
             bool noLine=s.Story||s.Kind is SkinKind.Cloud or SkinKind.Robot or SkinKind.Orbit or SkinKind.Carbon or SkinKind.Sand or SkinKind.Vinyl;
             divider=Gap(new Border{Height=1,Background=noLine?Brushes.Transparent:s.Edge},start,6,9,6);
             Header=header;
@@ -175,7 +175,6 @@ internal sealed class Views(Tracker tracker,Skin skin,Action<Chat>? acknowledge=
 
     internal class TaskButton:Button
     {
-        public TextBlock? Ordinal;
         public Border? Separator;
         public PulseGlyph? Indicator;
         public Border? Above,Below;
@@ -195,7 +194,6 @@ internal sealed class Views(Tracker tracker,Skin skin,Action<Chat>? acknowledge=
         }
         public void Place(int index,int requests,int count)
         {
-            if(Ordinal!=null)Ordinal.Text=(index-requests+1).ToString("00");
             if(Indicator!=null)Indicator.Index=index-requests;
             if(Above!=null)Above.Visibility=index>requests?Visibility.Visible:Visibility.Hidden;
             if(Below!=null)Below.Visibility=index<count-1?Visibility.Visible:Visibility.Hidden;
@@ -220,7 +218,7 @@ internal sealed class Views(Tracker tracker,Skin skin,Action<Chat>? acknowledge=
     }
     private static void SetFinishFont(TextBlock stamp,SkinKind kind)
     {
-        if(kind.LayoutKind() is >=SkinKind.Cinema and <=SkinKind.RoyalSeal)stamp.FontSize=stamp.Text.Length>5?12:15.5;
+        if(kind.LayoutKind() is >=SkinKind.Cinema and <=SkinKind.Ghost)stamp.FontSize=stamp.Text.Length>5?12:15.5;
         else if(kind is SkinKind.Silver or SkinKind.Sand or SkinKind.Vinyl)
             stamp.FontSize=stamp.Text.Length>5?12.5:kind==SkinKind.Silver?16.5:kind==SkinKind.Sand?15:16;
     }
@@ -238,8 +236,8 @@ internal sealed class Views(Tracker tracker,Skin skin,Action<Chat>? acknowledge=
     {
         (double center,double inset)=skin.Layout switch
         {
-            SkinKind.Knight when skin.Gilded=>(24.5,62),SkinKind.Knight=>(22.5,56.5),SkinKind.Mango=>(20,56),SkinKind.RoyalSeal=>(31,62),
-            SkinKind.Silver=>(15,35),SkinKind.Jade=>(20,41),SkinKind.Ink=>(21.5,45),
+            SkinKind.Knight when skin.Gilded=>(24.5,62),SkinKind.Knight=>(22.5,56.5),SkinKind.Mango=>(20,56),
+            SkinKind.Silver=>(15,35),
             SkinKind.Vinyl=>(24,54),SkinKind.Carbon or SkinKind.Sand=>(24,50),
             _ when skin.Story=>(25,56),_=>(25,52)
         };
@@ -252,23 +250,12 @@ internal sealed class Views(Tracker tracker,Skin skin,Action<Chat>? acknowledge=
         bool failed=done&&t.Phase==Phase.Failed;
         var signal=failed?Signal.Error:Signal.Success;
         var ink=failed?skin.FailureInk:reverse?Ivory:done?skin.Green:skin.Blue;
-        bool inkStyle=skin.Kind==SkinKind.Ink,jade=skin.Kind==SkinKind.Jade;
-        TextBlock? ordinal=null;
-        PulseGlyph? underline=null;
-        FrameworkElement symbol;
-        if(inkStyle&&!done)
-        {
-            ordinal=skin.Label("01",18,ink);ordinal.FontFamily=Serif;ordinal.Width=25;
-            underline=new PulseGlyph(skin,GlyphRole.Underline,25,4){VerticalAlignment=VerticalAlignment.Bottom};
-            symbol=new Grid{Height=31,Children={ordinal,underline}};
-        }
-        else symbol=done?skin.Symbol(signal,reverse:reverse):skin.Activity();
+        FrameworkElement symbol=done?skin.Symbol(signal,reverse:reverse):skin.Activity();
         var project=string.IsNullOrEmpty(t.Project)?"Codex":t.Project;
-        var title=skin.Label(Caption(t),skin.Story?15:inkStyle?14.8:14,done?skin.DoneText:skin.Text,true);
-        if(inkStyle)title.FontFamily=Serif;
+        var title=skin.Label(Caption(t),skin.Story?15:14,done?skin.DoneText:skin.Text,true);
         if(skin.Story)title.FontWeight=FontWeights.Bold;
         var subtitle=skin.Label(project,11.5,done?skin.DoneSub:skin.Sub);
-        if(skin.Kind==SkinKind.RoyalSeal||skin.Gilded){subtitle.FontFamily=Font;subtitle.FontSize=12;title.FontSize=15.5;}
+        if(skin.Gilded){subtitle.FontFamily=Font;subtitle.FontSize=12;title.FontSize=15.5;}
         FrameworkElement detail=failed?Row(Gap(skin.Label("失败",11.5,ink,true),right:6),subtitle):subtitle;
         var info=Stack(title,Gap(detail,top:2));
         info.VerticalAlignment=VerticalAlignment.Center;
@@ -278,32 +265,23 @@ internal sealed class Views(Tracker tracker,Skin skin,Action<Chat>? acknowledge=
             SkinKind.Sand=>Digital,
             SkinKind.Vinyl=>ink,
             SkinKind.Orbit=>done?skin.Text:skin.Blue,
-            _=>done&&!jade?skin.Sub:ink
+            _=>done?skin.Sub:ink
         };
         string finished=done?FinishedAt(t.End,DateTime.Today,failed):"";
         double clockSize=skin.Story?16:skin.Layout switch
         {
             SkinKind.Silver=>finished.Length>5?12.5:16.5,
             SkinKind.Robot or SkinKind.Orbit or SkinKind.Carbon or SkinKind.Mango=>14,
-            _=>inkStyle?13.5:12.5
+            _=>12.5
         };
-        var time=skin.Label(finished,clockSize,failed?ink:clockInk,!inkStyle&&skin.Kind!=SkinKind.Silver);
+        var time=skin.Label(finished,clockSize,failed?ink:clockInk,skin.Kind!=SkinKind.Silver);
         if(skin.Illustrated)time.FontWeight=FontWeights.Bold;
-        if(skin.Kind==SkinKind.RoyalSeal){time.FontFamily=Royal.Figures;time.FontSize=17;}
         if(skin.Gilded){time.FontFamily=Skin.VellumNumbers;time.FontSize=17;}
         if(skin.Kind==SkinKind.Sand)UseGridDigits(time,15);
         if(record)UseRecordDigits(time,16);
-        if(inkStyle)time.FontFamily=Serif;
         time.HorizontalAlignment=HorizontalAlignment.Right;
         Typography.SetNumeralAlignment(time,FontNumeralAlignment.Tabular);
-        FrameworkElement clock=time;
-        if(jade)
-        {
-            time.FontFamily=Mono;time.HorizontalAlignment=HorizontalAlignment.Center;
-            var tile=skin.Box(time,failed?skin.Blush:done?skin.Mint:skin.Tint,5,new Thickness(7,0,7,0));
-            tile.MinWidth=62;tile.Height=24;clock=tile;
-        }
-        var line=Row(IconColumn(symbol),info,Gap(clock,left:8));
+        var line=Row(IconColumn(symbol),info,Gap(time,left:8));
         TaskButton b;
         var grid=new Grid();
         var face=skin.Box(grid,null,10);face.Height=TaskRows.Pitch-2;
@@ -319,11 +297,10 @@ internal sealed class Views(Tracker tracker,Skin skin,Action<Chat>? acknowledge=
             b=live;skin.Action(face,()=>Open(t),null,ink,live);b.Tag=t.Id;
             BindDrag(b,t);
         }
-        b.Ordinal=ordinal;b.Time=time;
+        b.Time=time;
         if(skin.Kind==SkinKind.Lion)grid.Children.Add(Gap(new Border{Width=1,Height=31,
             Background=skin.Edge,HorizontalAlignment=HorizontalAlignment.Left},48));
         if(symbol is Border {Child:PulseGlyph glyph})b.Indicator=glyph;
-        else b.Indicator=underline;
         if(symbol is Border {Child:StatusGlyph result})b.MouseEnter+=(_,_)=>skin.Icons.Replay(result);
         if(skin.Layout is SkinKind.Silver or SkinKind.Express&&!done)
         {
@@ -340,7 +317,7 @@ internal sealed class Views(Tracker tracker,Skin skin,Action<Chat>? acknowledge=
         }
         if(skin.Kind!=SkinKind.Silver)
         {
-            double indent=skin.Gilded?62:skin.Layout switch{SkinKind.Ink=>0,SkinKind.Jade=>31,SkinKind.Orbit=>9,
+            double indent=skin.Gilded?62:skin.Layout switch{SkinKind.Orbit=>9,
                 SkinKind.Mango or SkinKind.Knight=>56,SkinKind.Vinyl=>54,_=>skin.NewSkin?51:43};
             b.Separator=Gap(new Border{Height=1,Background=skin.RowRule(done),VerticalAlignment=VerticalAlignment.Top,
                 Visibility=Visibility.Hidden},indent,0,skin.NewSkin?9:0);
@@ -361,7 +338,6 @@ internal sealed class Views(Tracker tracker,Skin skin,Action<Chat>? acknowledge=
         Chat? t=n.ChatId==null?null:tracker.Chats.GetValueOrDefault(n.ChatId);
         var name=t==null?(n.Candidates.Length>0?$"选择聊天 · {n.Candidates.Length} 项":"Codex 需要操作"):Caption(t);
         var title=skin.Label(name,skin.Story?15:14,skin.Text,true);
-        if(skin.Kind==SkinKind.Ink)title.FontFamily=Serif;
         if(skin.Story)title.FontWeight=FontWeights.Bold;
         var sub=skin.Label(skin.Style(n.Type).desc,11.5,skin.RequestInk);
         var symbol=skin.Symbol(n.Type,stagger:(uint)n.Key.GetHashCode()%1000/1000d);

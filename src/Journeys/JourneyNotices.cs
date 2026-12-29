@@ -30,7 +30,6 @@ internal sealed partial class TaskArt
             SkinKind.StarTrain=>(1.2,-2,2.7), SkinKind.NebulaJelly=>(3.4,4,1.5),
             SkinKind.FoxPilot=>(2.4,-8,2.3), SkinKind.Observatory=>(1.3,6,1.4),
             SkinKind.StarPost=>(2.5,3,2.1), SkinKind.LightGlass=>(1.7,-9,1.3),
-            SkinKind.StellarKoi=>(3.2,7,1.7), SkinKind.SproutPlanet=>(2,5,1.2),
             _=>throw new ArgumentOutOfRangeException(nameof(kind))
         };
         double drift=Pendulum(p,beats),hop=Hit(p,.31,.24,.54);

@@ -26,48 +26,6 @@ internal sealed partial class TaskArt
                         Tick(White,3);break;
                 }
                 break;
-            case SkinKind.Jade:
-                switch(mark)
-                {
-                    case Mark.Reply:
-                        Path("M3,5 H25 L29,9 V23 H14 L8,28 V23 H3Z",C("113A35"),Mint,1.75);
-                        Part(1,()=>Line("M9,10 L13,14 9,18",Mint,2.3));
-                        Part(2,()=>Line("M16,18 H22",Mint,2.3));break;
-                    case Mark.Authorize:
-                        Line("M10,13 V6 L13,3 H19 L22,6 V13",Mint,2.2);
-                        Path("M5,12 H27 V25 L23,29 H9 L5,25Z",Mint);
-                        Keyhole(C("092F2A"),16,20);break;
-                    case Mark.Failure:
-                        var hot=C("FF808D");
-                        Line("M10,6 H5 V26 H10 M22,6 H27 V26 H22",hot,1.9);
-                        Part(1,()=>Cross(hot,16,16,4.6,2.9));break;
-                    case Mark.Complete:
-                        Line("M10,5 H4 V27 H10 M22,5 H28 V27 H22",C("46AFC8"),1.8);Tick(Ice,2.9);break;
-                }
-                break;
-            case SkinKind.Ink:
-                var vermilion=C("B63425");var sepia=C("59392D");
-                switch(mark)
-                {
-                    case Mark.Reply:
-                        Path("M6,3 H21 L26,8 V29 H6Z",C("FFF9E8"),sepia,1.6);
-                        Line("M20.8,3 V8 H26 M11,11 H18 M11,15 H21 M11,19 H16",sepia,1.45);
-                        Part(1,()=>{Box(18,20,10,10,1,vermilion);Line("M21,23 H25 V27 H21Z",Cream,1);});break;
-                    case Mark.Authorize:
-                        Path("M8,22 Q8,18 12,17 L11,10 C8,1 24,1 21,10 L20,17 Q24,18 24,22Z",sepia);
-                        Circle(16,8,2.25,Cream);Box(4,22,24,4,1,vermilion);
-                        Part(1,()=>Line("M6,29 H26",vermilion,1.15));break;
-                    case Mark.Failure:
-                        Tilt(-6);
-                        Path("M6,5 Q14,10 27,27 L23,26 16,20 10,13 4,9Z",vermilion);
-                        Part(1,()=>Path("M24,4 L28,8 Q18,17 6,28 L4,27 11,18Z",vermilion));
-                        Circle(26,18,1.35,vermilion);Circle(4,22,1,vermilion);dc.Pop();break;
-                    case Mark.Complete:
-                        Tilt(-5);Box(3.5,3.5,25,25,4,C("346754"));
-                        Box(6,6,20,20,2,null,Cream,1.1);
-                        Path("M8,16 L10,14 14,18 23,9 24,10 14,23Z",Cream);dc.Pop();break;
-                }
-                break;
             case SkinKind.Silver:
                 var carbon=C("363F4B");var orange=C("EB510F");
                 switch(mark)

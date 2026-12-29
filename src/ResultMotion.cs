@@ -14,12 +14,6 @@ internal sealed partial class TaskArt
                 m.Body=Move(sx:1+.09*h,sy:1-.09*h,cy:25);
                 m.B=Zoom(1+.32*Lift(p,.58,.28),16,15);
                 m.Light(20,8,3.7*Lift(p,.64,.26),White);break;
-            case SkinKind.Jade:
-                m.B=Move(y:p is >.18 and <.48?-1.5:0,sx:1-.45*Lift(p,.56,.22),cy:20);
-                m.Light(6+20*Ease(p),15,1.75*f,White,true);break;
-            case SkinKind.Ink:
-                m.Body=Move(y:-4*Lift(p,.25,.24)+1.15*Lift(p,.51,.09),angle:-6*h,cy:26);
-                m.A=Move(y:4*Lift(p,.25,.24),sx:1+.24*Lift(p,.54,.23));break;
             case SkinKind.Silver:
                 m.A=Move(angle:108*Lift(p,.35,.34)-33*Lift(p,.72,.23),cy:20.5);
                 m.Body=Move(x:.7*Lift(p,.64,.16));break;
@@ -64,9 +58,6 @@ internal sealed partial class TaskArt
             case SkinKind.Honey:
                 m.Body=Move(1.3*Wave(p,3)*f,-1.6*f,3.3*Wave(p)*f);
                 m.B=Move(sy:1+.26*Lift(p,.64,.24),cy:19);break;
-            case SkinKind.Polar:
-                m.Body=Move(y:-2.2*h,angle:3.25*s,cy:27);
-                m.A=Move(y:2.2*Lift(p,.46,.2));m.Light(7+17*Ease(p),15,2.5*f,White);break;
             case SkinKind.Knight:
                 m.A=Move(x:1.08*Pendulum(p,3),y:-1.25*h+1.32*Lift(p,.41,.14));
                 m.Body=Move(y:1.15*Lift(p,.45,.15),angle:3*Pendulum(p,2.5),cy:10);
@@ -85,7 +76,7 @@ internal sealed partial class TaskArt
             case SkinKind.Ghost:
                 m.A=Move(y:-2.2*f);m.B=Move(y:-2*f,sx:1+.24*f,sy:1+.21*f,cy:19);
                 m.Light(16,20-6*p,2.6*f,White);break;
-            case SkinKind.RoyalSeal:
+            case SkinKind.SwordPact:
                 m.Body=Move(2*h,-1.6*h,17*Lift(p,.36,.33)-6*Lift(p,.69,.25),cx:8,cy:25);
                 m.A=Zoom(1+.26*Lift(p,.45),16,9);m.Light(24,11,3.8*Lift(p,.73,.2),Cream);break;
         }
@@ -98,12 +89,6 @@ internal sealed partial class TaskArt
             case SkinKind.Cloud:
                 m.C=Move(y:-4*h+1.2*Lift(p,.51,.14));
                 m.Body=Move(sx:1+.08*Lift(p,.51,.18),sy:1-.11*Lift(p,.51,.18),cy:26);break;
-            case SkinKind.Jade:
-                m.A=Move(x:Math.Round(2.5*s),sx:1-.34*h);
-                m.Body=Move(sx:1-.16*Lift(p,.53,.25));break;
-            case SkinKind.Ink:
-                m.A=Move(sx:1-.48*h,sy:1-.45*h,cx:26,cy:6);
-                m.Body=Move(angle:3.5*s);break;
             case SkinKind.Silver:
                 m.C=Move(angle:18*s,cy:23);m.Body=Move(y:-1.25*h);break;
             case SkinKind.Carbon:
@@ -142,8 +127,6 @@ internal sealed partial class TaskArt
                 m.A=Move(sx:1+.18*h,sy:1+.57*Lift(p,.35),cy:21);break;
             case SkinKind.Honey:
                 m.Body=Move(angle:-7*Wave(p)*f);m.C=Move(y:1.8*s,sy:1+.2*h);break;
-            case SkinKind.Polar:
-                m.Body=Move(-2*h,-h,5*s);m.A=Zoom(1+.26*Lift(p,.49,.36),22,21);break;
             case SkinKind.Knight:
                 m.A=Move(-1.65*h,1.6*h,-6.5*h,cx:11,cy:20);
                 m.B=Move(1.65*h,-.65*h,6*h,cx:21,cy:20);
@@ -157,7 +140,7 @@ internal sealed partial class TaskArt
                 m.C=Move(2.5*f,-5*f);m.Body=Move(angle:-4*s);break;
             case SkinKind.Ghost:
                 m.A=Move(sx:1+.6*h,sy:1+.44*f,cy:21);m.Body=Move(y:-2*f,sy:1+.06*f);break;
-            case SkinKind.RoyalSeal:
+            case SkinKind.SwordPact:
                 m.A=Move(angle:12*s,cy:19);m.B=Move(angle:15*s,cy:14);
                 m.Body=Move(y:1.75*Lift(p,.41,.17),sx:1+.075*h,sy:1-.09*h);break;
         }
@@ -170,10 +153,6 @@ internal sealed partial class TaskArt
             case SkinKind.Cloud:
                 m.C=Move(y:-3*h,angle:-8*s,sx:1+.17*h,sy:1+.17*h);
                 m.Body=Zoom(1+.075*bounce);break;
-            case SkinKind.Jade:
-                m.C=Move(x:Math.Round(2*s),sx:1-.35*h,cx:22);m.Light(7+18*p,25,1.5*f,Mint,true);break;
-            case SkinKind.Ink:
-                m.Body=Move(y:-2.8*h+1.25*bounce,angle:6*h,sx:1+.12*h,sy:1+.12*h-.12*bounce);break;
             case SkinKind.Silver:
                 m.Body=Move(angle:20*h);m.C=Move(angle:-25*h);break;
             case SkinKind.Carbon:
@@ -208,8 +187,6 @@ internal sealed partial class TaskArt
                 m.Body=Move(angle:14*Pendulum(p,2.3),cy:6);break;
             case SkinKind.Honey:
                 m.Body=Move(angle:7*s,sx:1-.2*h,sy:1+.1*h);m.Light(22,5,3.6*bounce,Cream);break;
-            case SkinKind.Polar:
-                m.Body=Move(y:1.7*bounce,angle:-9*h,sx:1+.11*h,sy:1+.11*h-.12*bounce);break;
             case SkinKind.Knight:
                 m.Body=Move(y:-1.65*h,angle:3*s,sy:1+.075*h,cy:25);
                 m.Light(6+19*Ease(p),9-3*h,4.6*f,White);break;
@@ -223,7 +200,7 @@ internal sealed partial class TaskArt
             case SkinKind.Ghost:
                 m.Body=Move(y:-3.6*h,sy:1-.12*bounce,cy:29);
                 m.Light(16,22-16*p,3.6*f,GhostLight);break;
-            case SkinKind.RoyalSeal:
+            case SkinKind.SwordPact:
                 m.Body=Move(angle:-8*h,sx:1+.12*h+.06*bounce,sy:1+.12*h-.14*bounce);
                 m.Light(10+13*p,10,3.2*bounce,Cream);break;
         }

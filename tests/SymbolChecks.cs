@@ -112,7 +112,7 @@ internal static partial class Program
                 var skin=new Skin(kind);
                 var label=skin.Label(kind.Name(),14,skin.Text,true);
                 label.HorizontalAlignment=HorizontalAlignment.Center;
-                var live=kind==SkinKind.Ink?Cell(skin.Label("01",18,skin.Blue),25):skin.Activity();
+                var live=skin.Activity();
                 var strip=Line(Cell(label,112),Cell(skin.Symbol(Signal.Input)),Cell(skin.Symbol(Signal.Approval)),
                     Cell(skin.Symbol(Signal.Error)),Cell(live),Cell(skin.Symbol(Signal.Success)),
                     Cell(skin.HeaderButton("\uE718","固定",()=>{})),Cell(skin.HeaderButton("\uE713","设置",()=>{})));

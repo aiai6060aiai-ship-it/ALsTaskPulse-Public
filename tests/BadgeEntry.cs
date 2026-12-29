@@ -15,7 +15,7 @@ internal static partial class Program
     {
         var app=new Application{ShutdownMode=ShutdownMode.OnExplicitShutdown};
         var model=Model();var opt=model.Options;
-        opt.Pinned=false;opt.Palette=SkinKind.Ink;opt.Animation=MotionPreset.Silk;opt.IconFps=1;
+        opt.Pinned=false;opt.Palette=SkinKind.Silver;opt.Animation=MotionPreset.Silk;opt.IconFps=1;
         opt.Position=AwayFromPointer(opt);
         var one=TaskAt(0);var two=TaskAt(1);
         model.Apply(Snap([one]));

@@ -57,8 +57,7 @@ internal sealed partial class Skin
     // (see --icon-size). A single scale for the loop preserves natural motion.
     private double LogoCoverage(bool moving)=>Kind switch
     {
-        SkinKind.Cloud or SkinKind.Jade=>1,
-        SkinKind.Ink=>moving?.97:1,
+        SkinKind.Cloud=>1,
         SkinKind.Orbit=>moving?1:1.02,
         SkinKind.Silver=>moving?.90:.91,
         SkinKind.Carbon=>moving?.94:.91,
@@ -68,7 +67,6 @@ internal sealed partial class Skin
         SkinKind.Honey=>moving?.95:.98,
         SkinKind.Knight=>moving?.93:.95,
         SkinKind.Lion=>moving?.97:.98,
-        SkinKind.RoyalSeal=>moving?.97:.95,
         SkinKind.WingedHeart=>moving?.95:.94,
         SkinKind.HeartRocket=>moving?.93:.92,
         SkinKind.LoveLetter=>moving?.93:.91,
@@ -111,7 +109,7 @@ internal sealed partial class Skin
         }
         if(role==GlyphRole.Equalizer||role==GlyphRole.Running&&!NewSkin)
         {
-            int n=role==GlyphRole.Equalizer?6:Kind==SkinKind.Jade?5:4;
+            int n=role==GlyphRole.Equalizer?6:4;
             var stroke=PenFor(Blue,2.4);
             for(int i=0;i<n;i++)
             {

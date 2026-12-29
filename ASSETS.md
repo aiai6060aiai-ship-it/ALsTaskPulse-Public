@@ -14,7 +14,7 @@
 
 署名可按下面的示例填写。请按使用情况调整版本、路径和修改说明，若取得原作品时附有公开链接，请一并保留。
 
-> ALsTaskPulse，赤羽骑士图标，取自 ALsTaskPulse 1.6.35 的 src/Assets/Skins/Knight.png。© ALsTaskPulse，CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）。已裁切并缩放。
+> ALsTaskPulse，赤羽骑士图标，取自 ALsTaskPulse 1.6.36 的 src/Assets/Skins/Knight.png。© ALsTaskPulse，CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）。已裁切并缩放。
 
 部分插画使用 AI 辅助生成，结合项目设计、切图、分层和程序绘制完成。演示截图使用虚构的任务和项目数据。许可仅及于项目方有权许可的内容，第三方标识、系统字体、第三方软件和其他权利仍分别适用其原条件。标识作为商标的使用请参阅[品牌说明](TRADEMARKS.md)。
 
