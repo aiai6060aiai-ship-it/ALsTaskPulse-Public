@@ -6,6 +6,8 @@
 
 **[下载最新版](https://github.com/aiai6060aiai-ship-it/ALsTaskPulse-Public/releases/latest)**　·　[1.6.36 便携版 ZIP](https://github.com/aiai6060aiai-ship-it/ALsTaskPulse-Public/releases/download/v1.6.36/ALsTaskPulse-1.6.36-win-x64-portable.zip)　·　[1.6.36 安装包 MSIX](https://github.com/aiai6060aiai-ship-it/ALsTaskPulse-Public/releases/download/v1.6.36/ALsTaskPulse_1.6.36_x64.msix)
 
+**[下载 44 秒演示视频](https://github.com/aiai6060aiai-ship-it/ALsTaskPulse-Public/releases/download/v1.6.35/ALsTaskPulse-1.6.35-demo-2K60.mp4)**（MP4，2K 60 帧，纯音乐）　片中使用 1.6.35 版，内置 113 款皮肤。1.6.36 版内置 100 款。
+
 **系统要求**　64 位（x64）Windows 10（内部版本 19041 及以上）或 Windows 11。请先安装 Codex 桌面版并完成一次本地聊天。两个版本都自带 .NET 运行时，任选一个即可。
 
 [旧版 1.6.35 的下载与校验清单](https://github.com/aiai6060aiai-ship-it/ALsTaskPulse-Public/releases/tag/v1.6.35)仍可获取。
